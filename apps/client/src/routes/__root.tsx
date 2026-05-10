@@ -15,9 +15,6 @@ interface MyRouterContext {
 export const Route = createRootRouteWithContext<MyRouterContext>()({
     component: () => (
         <div>
-            <header className='py-6 px-12 text-sm text-center bg-gray-50 border-b'>
-                헤더임
-            </header>
             <Outlet />
             <TanStackRouterDevtools />
         </div>

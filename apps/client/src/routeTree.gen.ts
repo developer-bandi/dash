@@ -13,7 +13,9 @@ import { Route as RegisterRouteImport } from './routes/register'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as FindPasswordRouteImport } from './routes/find-password'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
-import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated.index'
+import { Route as AuthenticatedParticipantSurveyListRouteImport } from './routes/_authenticated.participant-survey.list'
+import { Route as AuthenticatedMySurveyListRouteImport } from './routes/_authenticated.my-survey.list'
+import { Route as AuthenticatedMySurveyCreateRouteImport } from './routes/_authenticated.my-survey.create'
 
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
@@ -34,23 +36,42 @@ const AuthenticatedRoute = AuthenticatedRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AuthenticatedRoute,
-} as any)
+const AuthenticatedParticipantSurveyListRoute =
+  AuthenticatedParticipantSurveyListRouteImport.update({
+    id: '/participant-survey/list',
+    path: '/participant-survey/list',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedMySurveyListRoute =
+  AuthenticatedMySurveyListRouteImport.update({
+    id: '/my-survey/list',
+    path: '/my-survey/list',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedMySurveyCreateRoute =
+  AuthenticatedMySurveyCreateRouteImport.update({
+    id: '/my-survey/create',
+    path: '/my-survey/create',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof AuthenticatedIndexRoute
+  '/': typeof AuthenticatedRouteWithChildren
   '/find-password': typeof FindPasswordRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/my-survey/create': typeof AuthenticatedMySurveyCreateRoute
+  '/my-survey/list': typeof AuthenticatedMySurveyListRoute
+  '/participant-survey/list': typeof AuthenticatedParticipantSurveyListRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof AuthenticatedRouteWithChildren
   '/find-password': typeof FindPasswordRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
-  '/': typeof AuthenticatedIndexRoute
+  '/my-survey/create': typeof AuthenticatedMySurveyCreateRoute
+  '/my-survey/list': typeof AuthenticatedMySurveyListRoute
+  '/participant-survey/list': typeof AuthenticatedParticipantSurveyListRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -58,20 +79,38 @@ export interface FileRoutesById {
   '/find-password': typeof FindPasswordRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
-  '/_authenticated/': typeof AuthenticatedIndexRoute
+  '/_authenticated/my-survey/create': typeof AuthenticatedMySurveyCreateRoute
+  '/_authenticated/my-survey/list': typeof AuthenticatedMySurveyListRoute
+  '/_authenticated/participant-survey/list': typeof AuthenticatedParticipantSurveyListRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/find-password' | '/login' | '/register'
+  fullPaths:
+    | '/'
+    | '/find-password'
+    | '/login'
+    | '/register'
+    | '/my-survey/create'
+    | '/my-survey/list'
+    | '/participant-survey/list'
   fileRoutesByTo: FileRoutesByTo
-  to: '/find-password' | '/login' | '/register' | '/'
+  to:
+    | '/'
+    | '/find-password'
+    | '/login'
+    | '/register'
+    | '/my-survey/create'
+    | '/my-survey/list'
+    | '/participant-survey/list'
   id:
     | '__root__'
     | '/_authenticated'
     | '/find-password'
     | '/login'
     | '/register'
-    | '/_authenticated/'
+    | '/_authenticated/my-survey/create'
+    | '/_authenticated/my-survey/list'
+    | '/_authenticated/participant-survey/list'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -111,22 +150,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/': {
-      id: '/_authenticated/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedIndexRouteImport
+    '/_authenticated/participant-survey/list': {
+      id: '/_authenticated/participant-survey/list'
+      path: '/participant-survey/list'
+      fullPath: '/participant-survey/list'
+      preLoaderRoute: typeof AuthenticatedParticipantSurveyListRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/my-survey/list': {
+      id: '/_authenticated/my-survey/list'
+      path: '/my-survey/list'
+      fullPath: '/my-survey/list'
+      preLoaderRoute: typeof AuthenticatedMySurveyListRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/my-survey/create': {
+      id: '/_authenticated/my-survey/create'
+      path: '/my-survey/create'
+      fullPath: '/my-survey/create'
+      preLoaderRoute: typeof AuthenticatedMySurveyCreateRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
   }
 }
 
 interface AuthenticatedRouteChildren {
-  AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
+  AuthenticatedMySurveyCreateRoute: typeof AuthenticatedMySurveyCreateRoute
+  AuthenticatedMySurveyListRoute: typeof AuthenticatedMySurveyListRoute
+  AuthenticatedParticipantSurveyListRoute: typeof AuthenticatedParticipantSurveyListRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
-  AuthenticatedIndexRoute: AuthenticatedIndexRoute,
+  AuthenticatedMySurveyCreateRoute: AuthenticatedMySurveyCreateRoute,
+  AuthenticatedMySurveyListRoute: AuthenticatedMySurveyListRoute,
+  AuthenticatedParticipantSurveyListRoute:
+    AuthenticatedParticipantSurveyListRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
