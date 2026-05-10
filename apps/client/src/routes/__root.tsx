@@ -1,8 +1,9 @@
-import { createRootRouteWithContext, Outlet } from '@tanstack/react-router'
+import { Button } from '@/ui/button';
+import { createRootRouteWithContext, Outlet, useRouter } from '@tanstack/react-router'
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
 
 interface AuthState {
-    isAuthenticated: boolean
+    isAuth: boolean
     user: { id: string; username: string; email: string } | null
     login: (username: string, password: string) => Promise<void>
     logout: () => void
@@ -19,4 +20,22 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
             <TanStackRouterDevtools />
         </div>
     ),
+    notFoundComponent: () => {
+        const { history, navigate } = useRouter()
+
+        return <>
+            <header className='py-5 px-12 text-sm text-center border-b flex justify-between'>
+                <div className='text-2xl font-bold text-primary'>DASH</div>
+            </header>
+            <main className='flex items-center justify-center flex-col h-[calc(100vh-73px)]'>
+                <h2 className='text-[200px] font-normal'>404</h2>
+                <strong className='text-2xl'>요청하신 페이지가 없습니다.</strong>
+                <p className='mt-2'>입력하신 주소를 확인해 주세요.</p>
+                <div className='flex gap-2 mt-8'>
+                    <Button onClick={() => history.go(-1)}>이전페이지</Button>
+                    <Button onClick={() => navigate({ to: "/" })}>홈으로</Button>
+                </div>
+            </main>
+        </>
+    }
 })

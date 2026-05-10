@@ -8,7 +8,7 @@ interface User {
 }
 
 interface AuthState {
-    isAuthenticated: boolean
+    isAuth: boolean
     user: User | null
     login: (email: string, password: string) => Promise<void>
     register: (email: string, password: string) => Promise<void>
@@ -21,7 +21,7 @@ const AuthContext = createContext<AuthState | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
     const [user, setUser] = useState<User | null>(null)
-    const [isAuthenticated, setIsAuthenticated] = useState(false)
+    const [isAuth, setIsAuth] = useState(false)
     const [isLoading, setIsLoading] = useState(true)
     const initialized = useRef(false)
 
@@ -49,12 +49,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                 try {
                     const userData = await trpcBasicClient.auth.me.query();
                     setUser(userData as any);
-                    setIsAuthenticated(true);
+                    setIsAuth(true);
                 } catch {
-                    setIsAuthenticated(false);
+                    setIsAuth(false);
                 }
             } else {
-                setIsAuthenticated(false);
+                setIsAuth(false);
             }
             setIsLoading(false);
         };
@@ -79,7 +79,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         setAccessToken(response.accessToken);
         setUser(response.user as any);
-        setIsAuthenticated(true);
+        setIsAuth(true);
     }
 
     const register = async (email: string, password: string) => {
@@ -90,7 +90,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         setAccessToken(response.accessToken);
         setUser(response.user as any);
-        setIsAuthenticated(true);
+        setIsAuth(true);
     }
 
     const resetPassword = async (email: string, password: string) => {
@@ -101,7 +101,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         setAccessToken(response.accessToken);
         setUser(response.user as any);
-        setIsAuthenticated(true);
+        setIsAuth(true);
     }
 
     const logout = async () => {
@@ -109,13 +109,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             await trpcBasicClient.auth.logout.mutate();
         } finally {
             setUser(null)
-            setIsAuthenticated(false)
+            setIsAuth(false)
             setAccessToken(null)
         }
     }
 
     return (
-        <AuthContext.Provider value={{ isAuthenticated, user, login, register, resetPassword, logout, refreshAccessToken }}>
+        <AuthContext.Provider value={{ isAuth, user, login, register, resetPassword, logout, refreshAccessToken }}>
             {children}
         </AuthContext.Provider>
     )

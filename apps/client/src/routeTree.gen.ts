@@ -9,32 +9,43 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as RegisterRouteImport } from './routes/register'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as FindPasswordRouteImport } from './routes/find-password'
+import { Route as UnauthRouteImport } from './routes/_unauth'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as UnauthRegisterRouteImport } from './routes/_unauth.register'
+import { Route as UnauthLoginRouteImport } from './routes/_unauth.login'
+import { Route as UnauthFindPasswordRouteImport } from './routes/_unauth.find-password'
 import { Route as AuthenticatedParticipantSurveyListRouteImport } from './routes/_authenticated.participant-survey.list'
 import { Route as AuthenticatedMySurveyListRouteImport } from './routes/_authenticated.my-survey.list'
 import { Route as AuthenticatedMySurveyCreateRouteImport } from './routes/_authenticated.my-survey.create'
 
-const RegisterRoute = RegisterRouteImport.update({
-  id: '/register',
-  path: '/register',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FindPasswordRoute = FindPasswordRouteImport.update({
-  id: '/find-password',
-  path: '/find-password',
+const UnauthRoute = UnauthRouteImport.update({
+  id: '/_unauth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedRoute = AuthenticatedRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
+} as any)
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UnauthRegisterRoute = UnauthRegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => UnauthRoute,
+} as any)
+const UnauthLoginRoute = UnauthLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => UnauthRoute,
+} as any)
+const UnauthFindPasswordRoute = UnauthFindPasswordRouteImport.update({
+  id: '/find-password',
+  path: '/find-password',
+  getParentRoute: () => UnauthRoute,
 } as any)
 const AuthenticatedParticipantSurveyListRoute =
   AuthenticatedParticipantSurveyListRouteImport.update({
@@ -56,29 +67,31 @@ const AuthenticatedMySurveyCreateRoute =
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof AuthenticatedRouteWithChildren
-  '/find-password': typeof FindPasswordRoute
-  '/login': typeof LoginRoute
-  '/register': typeof RegisterRoute
+  '/': typeof IndexRoute
+  '/find-password': typeof UnauthFindPasswordRoute
+  '/login': typeof UnauthLoginRoute
+  '/register': typeof UnauthRegisterRoute
   '/my-survey/create': typeof AuthenticatedMySurveyCreateRoute
   '/my-survey/list': typeof AuthenticatedMySurveyListRoute
   '/participant-survey/list': typeof AuthenticatedParticipantSurveyListRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof AuthenticatedRouteWithChildren
-  '/find-password': typeof FindPasswordRoute
-  '/login': typeof LoginRoute
-  '/register': typeof RegisterRoute
+  '/': typeof IndexRoute
+  '/find-password': typeof UnauthFindPasswordRoute
+  '/login': typeof UnauthLoginRoute
+  '/register': typeof UnauthRegisterRoute
   '/my-survey/create': typeof AuthenticatedMySurveyCreateRoute
   '/my-survey/list': typeof AuthenticatedMySurveyListRoute
   '/participant-survey/list': typeof AuthenticatedParticipantSurveyListRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteWithChildren
-  '/find-password': typeof FindPasswordRoute
-  '/login': typeof LoginRoute
-  '/register': typeof RegisterRoute
+  '/_unauth': typeof UnauthRouteWithChildren
+  '/_unauth/find-password': typeof UnauthFindPasswordRoute
+  '/_unauth/login': typeof UnauthLoginRoute
+  '/_unauth/register': typeof UnauthRegisterRoute
   '/_authenticated/my-survey/create': typeof AuthenticatedMySurveyCreateRoute
   '/_authenticated/my-survey/list': typeof AuthenticatedMySurveyListRoute
   '/_authenticated/participant-survey/list': typeof AuthenticatedParticipantSurveyListRoute
@@ -104,43 +117,30 @@ export interface FileRouteTypes {
     | '/participant-survey/list'
   id:
     | '__root__'
+    | '/'
     | '/_authenticated'
-    | '/find-password'
-    | '/login'
-    | '/register'
+    | '/_unauth'
+    | '/_unauth/find-password'
+    | '/_unauth/login'
+    | '/_unauth/register'
     | '/_authenticated/my-survey/create'
     | '/_authenticated/my-survey/list'
     | '/_authenticated/participant-survey/list'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
-  FindPasswordRoute: typeof FindPasswordRoute
-  LoginRoute: typeof LoginRoute
-  RegisterRoute: typeof RegisterRoute
+  UnauthRoute: typeof UnauthRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/register': {
-      id: '/register'
-      path: '/register'
-      fullPath: '/register'
-      preLoaderRoute: typeof RegisterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/find-password': {
-      id: '/find-password'
-      path: '/find-password'
-      fullPath: '/find-password'
-      preLoaderRoute: typeof FindPasswordRouteImport
+    '/_unauth': {
+      id: '/_unauth'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof UnauthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -149,6 +149,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_unauth/register': {
+      id: '/_unauth/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof UnauthRegisterRouteImport
+      parentRoute: typeof UnauthRoute
+    }
+    '/_unauth/login': {
+      id: '/_unauth/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof UnauthLoginRouteImport
+      parentRoute: typeof UnauthRoute
+    }
+    '/_unauth/find-password': {
+      id: '/_unauth/find-password'
+      path: '/find-password'
+      fullPath: '/find-password'
+      preLoaderRoute: typeof UnauthFindPasswordRouteImport
+      parentRoute: typeof UnauthRoute
     }
     '/_authenticated/participant-survey/list': {
       id: '/_authenticated/participant-survey/list'
@@ -191,11 +219,25 @@ const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
   AuthenticatedRouteChildren,
 )
 
+interface UnauthRouteChildren {
+  UnauthFindPasswordRoute: typeof UnauthFindPasswordRoute
+  UnauthLoginRoute: typeof UnauthLoginRoute
+  UnauthRegisterRoute: typeof UnauthRegisterRoute
+}
+
+const UnauthRouteChildren: UnauthRouteChildren = {
+  UnauthFindPasswordRoute: UnauthFindPasswordRoute,
+  UnauthLoginRoute: UnauthLoginRoute,
+  UnauthRegisterRoute: UnauthRegisterRoute,
+}
+
+const UnauthRouteWithChildren =
+  UnauthRoute._addFileChildren(UnauthRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
-  FindPasswordRoute: FindPasswordRoute,
-  LoginRoute: LoginRoute,
-  RegisterRoute: RegisterRoute,
+  UnauthRoute: UnauthRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
