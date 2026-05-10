@@ -1,6 +1,6 @@
 
 import { Input } from "@/ui/input"
-import { Button } from "@/ui/button"
+import { Button } from "@/components"
 import { useForm } from '@tanstack/react-form'
 import { z } from 'zod'
 import { trpcQueryClient, trpcBasicClient } from "@/utils/trpc"

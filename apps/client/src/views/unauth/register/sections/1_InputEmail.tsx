@@ -1,6 +1,6 @@
 
 import { Input } from "@/ui/input"
-import { Button } from "@/ui/button"
+import { Button } from "@/components"
 import { useForm } from '@tanstack/react-form'
 import { z } from 'zod'
 import { trpcQueryClient, trpcBasicClient } from "@/utils/trpc"
@@ -92,8 +92,7 @@ const InputEmail = ({ moveNextStep, setEmail }: { moveNextStep: () => void, setE
                         )
                     }}
                 />
-
-                <Button type="submit" className="h-12 text-base font-bold cursor-pointer" >
+                <Button type="submit" >
                     인증번호 요청하기
                     {form.state.isSubmitting && <Spinner data-icon="inline-start" />}
                 </Button>

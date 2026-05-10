@@ -1,6 +1,6 @@
 
 import { Input } from "@/ui/input"
-import { Button } from "@/ui/button"
+import { Button } from "@/components"
 import { useForm } from '@tanstack/react-form'
 import { z } from 'zod'
 import { Field, FieldLabel, FieldError, FieldGroup, FieldSet } from "@/ui/field"
@@ -115,7 +115,7 @@ const Page = () => {
                         <Label htmlFor={field.name}>아이디 저장</Label>
                     </Field>}
                 />
-                <Button type="submit" className="h-12 text-base font-bold cursor-pointer" >
+                <Button type="submit" size="lg">
                     로그인
                     {form.state.isSubmitting && <Spinner data-icon="inline-start" />}
                 </Button>

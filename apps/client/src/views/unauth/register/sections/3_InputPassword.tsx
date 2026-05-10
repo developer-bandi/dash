@@ -1,12 +1,9 @@
 
-import { Input } from "@/ui/input"
-import { Button } from "@/ui/button"
+import { Button } from "@/components"
 import { useForm } from '@tanstack/react-form'
 import { z } from 'zod'
 import { useAuth } from "@/auth"
 import { useNavigate } from "@tanstack/react-router"
-import { trpcQueryClient } from "@/utils/trpc"
-import { useMutation } from "@tanstack/react-query"
 import { Field, FieldLabel, FieldError, FieldGroup, FieldSet } from "@/ui/field"
 import { Spinner } from "@/ui/spinner"
 import { InputGroup, InputGroupInput, InputGroupAddon } from "@/ui/input-group"
@@ -139,8 +136,8 @@ const InputPassword = ({ moveNextStep, email }: { moveNextStep: () => void, emai
                         )
                     }}
                 />
-                <Button type="submit" className="h-12 text-base font-bold cursor-pointer" >회원가입
-                    {form.state.isSubmitting && <Spinner data-icon="inline-start" />}
+                <Button type="submit" size="lg" >
+                    {form.state.isSubmitting ? <Spinner data-icon="inline-start" /> : "회원가입"}
                 </Button>
             </FieldGroup>
         </form>

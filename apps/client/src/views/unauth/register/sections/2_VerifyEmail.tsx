@@ -5,7 +5,7 @@ import { z } from 'zod'
 import { trpcQueryClient } from "@/utils/trpc"
 import { useMutation } from "@tanstack/react-query"
 import { Field, FieldLabel, FieldError, FieldGroup, FieldSet } from "@/ui/field"
-import { Button } from '@/ui/button'
+import { Button } from '@/components'
 import { Spinner } from '@/ui/spinner'
 import { toast } from 'sonner'
 import {
@@ -140,9 +140,8 @@ const Page = ({ moveNextStep, email }: { moveNextStep: () => void, email: string
                         )
                     }}
                 />
-                <Button type="submit" className="h-12 text-base font-bold cursor-pointer" >
-                    인증번호 확인하기
-                    {form.state.isSubmitting && <Spinner data-icon="inline-start" />}
+                <Button type="submit" size="lg">
+                    {form.state.isSubmitting ? <Spinner data-icon="inline-start" /> : "인증번호 확인하기"}
                 </Button>
             </FieldGroup>
         </form>

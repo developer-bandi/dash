@@ -2,7 +2,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import mergeClassnames from "@/utils/mergeClassnames"
-import { Button } from "@/ui/button"
+import { Button } from "@/components"
 import { Input } from "@/ui/input"
 import { Textarea } from "@/ui/textarea"
 

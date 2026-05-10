@@ -7,9 +7,11 @@ declare module '@tanstack/react-router' {
   }
 }
 
-export const router = createRouter({
+const router = createRouter({
   routeTree,
   context: {
     auth: undefined!,
   },
 })
+
+export default router
