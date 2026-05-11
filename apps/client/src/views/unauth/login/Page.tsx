@@ -21,7 +21,12 @@ const Page = () => {
             saveEmail: !!window.localStorage.getItem("savedEmail"),
         },
         onSubmit: async ({ value }) => {
-            await login(value.email, value.password)
+            try {
+                await login(value.email, value.password)
+            } catch (e: any) {
+                console.log(e.message)
+            }
+
             if (value.saveEmail) {
                 window.localStorage.setItem("savedEmail", value.email)
             } else {
@@ -116,8 +121,7 @@ const Page = () => {
                     </Field>}
                 />
                 <Button type="submit" size="lg">
-                    로그인
-                    {form.state.isSubmitting && <Spinner data-icon="inline-start" />}
+                    {form.state.isSubmitting ? <Spinner data-icon="inline-start" /> : "로그인"}
                 </Button>
             </FieldGroup>
         </form>

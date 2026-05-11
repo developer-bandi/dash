@@ -1,6 +1,7 @@
 import { useAuth } from '@/auth'
 import { createFileRoute, redirect, Outlet, Link } from '@tanstack/react-router'
 
+
 export const Route = createFileRoute('/_authenticated')({
     beforeLoad: ({ context, location }) => {
         if (!context.auth.isAuth) {
@@ -13,23 +14,19 @@ export const Route = createFileRoute('/_authenticated')({
         }
     },
     component: () => {
-        const { user } = useAuth()
+        const { logout } = useAuth()
         return <>
-            <header className='py-4 px-12 text-sm text-center bg-gray-50 border-b flex justify-between'>
-                <div>헤더</div>
-                <nav className='flex justify-between'>
-                    <ul className='flex gap-4'>
-                        <li>
-                            <Link to='/my-survey/list'>내 설문</Link>
-                        </li>
-                        <li>
-                            <Link to='/participant-survey/list'>참여한 설문</Link>
-                        </li>
-                    </ul>
+            <header className='py-5 px-12 text-sm text-center border-b flex justify-between'>
+                <div className='text-2xl font-bold text-primary'>DASH</div>
+                <nav>
+                    <Link to="/my-survey/list">Dashboard</Link>
+                    <Link to="/my-survey/create">Create Survey</Link>
                 </nav>
-                <div>{user?.email}</div>
+                <div onClick={() => logout()}>
+                    유저
+                </div>
             </header>
-            <main>
+            <main className='bg-[#F7F8FB]'>
                 <Outlet />
             </main>
         </>
