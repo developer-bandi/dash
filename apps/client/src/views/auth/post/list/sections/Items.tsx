@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Route } from '@/routes/_authenticated.post.list'
 import usePostListInfinite from '../hooks/usePostListInfinite'
-import { Badge } from '@/ui/badge'
+import Badge from '@/ui/Badge/Badge'
 import Title from '@/ui/Typography/Title'
 import { Spinner } from '@/ui/spinner'
 

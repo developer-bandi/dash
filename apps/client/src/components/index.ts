@@ -1,7 +1,0 @@
-export { Input } from '@/ui/Input/Input'
-export { Textarea } from '@/ui/Textarea/Textarea'
-export { default } from '@/ui/Button/Button'
-export { default as Header } from '@/components/Header/Header'
-// export { default as CheckBoxField } from '@/components/FormField/CheckBoxField'
-// export { default as InputField } from '@/components/FormField/InputField'
-// export { default as SubmitButton } from '@/components/FormField/SubmitButton'

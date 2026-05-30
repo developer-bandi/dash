@@ -3,16 +3,8 @@ import Button from '@/ui'
 import { Input, Textarea } from '@/ui'
 import { trpcBasicClient } from '@/utils/trpc'
 import { useNavigate } from '@tanstack/react-router'
-import { useForm } from '@tanstack/react-form'
 import { useAppForm } from '@/form'
 import { zodRequiredString } from '@/utils/zod'
-import {
-  Select,
-  SelectTrigger,
-  SelectValue,
-  SelectContent,
-  SelectItem,
-} from '@/ui/select'
 
 const Page = () => {
   const navigate = useNavigate()
@@ -28,7 +20,7 @@ const Page = () => {
           board: value.board || undefined,
         })
         try {
-          navigate({ to: `/post/${post.id}` })
+          void navigate({ to: `/post/${post.id}` })
         } catch {}
       } catch (err: any) {
         console.error(err)

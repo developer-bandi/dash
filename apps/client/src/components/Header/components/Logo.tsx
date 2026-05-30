@@ -1,15 +1,10 @@
-import { useNavigate } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router'
 
 const Logo = () => {
-  const navigate = useNavigate()
-
   return (
-    <div
-      className="text-2xl font-bold text-primary cursor-pointer"
-      onClick={() => navigate({ to: '/' })}
-    >
+    <Link to="/" className="text-2xl font-bold text-primary">
       DASH
-    </div>
+    </Link>
   )
 }
 

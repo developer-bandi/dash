@@ -37,6 +37,16 @@ export const communityRouter = router({
     .input(z.object({ postId: z.string() }))
     .mutation(({ ctx, input }) => communityService.togglePostLike(ctx.prisma, ctx.user!.id, input.postId)),
 
+  getPostEngagement: protectedProcedure
+    .input(z.object({ postId: z.string() }))
+    .query(({ ctx, input }) =>
+      communityService.getUserPostEngagement(
+        ctx.prisma,
+        ctx.user!.id,
+        input.postId,
+      ),
+    ),
+
   toggleCommentLike: protectedProcedure
     .input(z.object({ commentId: z.string() }))
     .mutation(({ ctx, input }) => communityService.toggleCommentLike(ctx.prisma, ctx.user!.id, input.commentId)),

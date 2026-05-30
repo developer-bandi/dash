@@ -132,6 +132,32 @@ export async function listComments(
 }
 
 // Likes & Bookmarks (toggles)
+export async function getUserPostEngagement(
+  prisma: PrismaClient,
+  userId: string,
+  postId: string,
+) {
+  const post = await prisma.post.findUnique({
+    where: { id: postId },
+    select: { id: true },
+  })
+  if (!post) throw Errors.notFound('게시글')
+
+  const [like, bookmark] = await Promise.all([
+    prisma.postLike.findUnique({
+      where: { postId_userId: { postId, userId } },
+    }),
+    prisma.postBookmark.findUnique({
+      where: { postId_userId: { postId, userId } },
+    }),
+  ])
+
+  return {
+    liked: !!like,
+    bookmarked: !!bookmark,
+  }
+}
+
 export async function togglePostLike(prisma: PrismaClient, userId: string, postId: string) {
   const existing = await prisma.postLike.findUnique({ where: { postId_userId: { postId, userId } } }).catch(() => null);
   if (existing) {
