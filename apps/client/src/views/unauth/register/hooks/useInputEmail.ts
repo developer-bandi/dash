@@ -34,11 +34,9 @@ const useInputEmail = () => {
               )
             }
 
-            if (error.data?.appCode === APP_ERROR_CODE.EMAIL_SEND_FAILED) {
+            if (error.data?.httpStatus === 400) {
               return toast.error(error.message)
             }
-
-            return toast.error(error.message)
           },
         },
       )

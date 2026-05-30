@@ -1,5 +1,4 @@
 import { trpcQueryClient } from '@/utils/trpc'
-import { APP_ERROR_CODE } from '@/constants/appErrorCode'
 import { useMutation } from '@tanstack/react-query'
 import { toast } from 'sonner'
 
@@ -24,11 +23,9 @@ const useResendVerifyNumberMutaion = () => {
             )
           }
 
-          if (error.data?.appCode === APP_ERROR_CODE.EMAIL_SEND_FAILED) {
+          if (error.data?.httpStatus === 400) {
             return toast.error(error.message)
           }
-
-          toast.error(error.message)
         },
       },
     )
