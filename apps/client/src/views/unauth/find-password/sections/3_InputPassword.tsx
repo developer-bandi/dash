@@ -1,6 +1,6 @@
 
 import { Input } from "@/ui/input"
-import { Button } from "@/components"
+import Button from "@/ui"
 import { useForm } from '@tanstack/react-form'
 import { z } from 'zod'
 import { useAuth } from "@/auth"

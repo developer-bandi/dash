@@ -30,6 +30,14 @@ export default defineConfig([
         { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
       ],
       '@typescript-eslint/no-explicit-any': 'warn',
+      '@typescript-eslint/only-throw-error': [
+        'error',
+        {
+          allow: ['Redirect'],
+          allowThrowingAny: false,
+          allowThrowingUnknown: false,
+        },
+      ],
     },
   },
 
