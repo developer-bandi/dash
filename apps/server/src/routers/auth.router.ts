@@ -11,6 +11,16 @@ import {
 import { sendVerificationEmail } from '../services/email.service.js';
 import { Errors } from '../utils/errors.js';
 
+const nicknameSchema = z
+  .string()
+  .trim()
+  .min(1, '닉네임은 필수 값입니다.')
+  .max(9, '닉네임은 10자 미만이어야 합니다.')
+  .regex(
+    /^[a-zA-Z0-9가-힣_]+$/,
+    '닉네임은 한글, 영문, 숫자, 밑줄(_)만 사용할 수 있습니다.',
+  );
+
 export const authRouter = router({
   // ── 이메일 중복 확인 ──
   checkEmail: publicProcedure
@@ -22,6 +32,22 @@ export const authRouter = router({
     .query(async ({ ctx, input }) => {
       const existing = await ctx.prisma.user.findUnique({
         where: { email: input.email },
+        select: { id: true },
+      });
+
+      return { isDuplicate: !!existing };
+    }),
+
+  // ── 닉네임 중복 확인 ──
+  checkNickname: publicProcedure
+    .input(
+      z.object({
+        nickname: nicknameSchema,
+      }),
+    )
+    .query(async ({ ctx, input }) => {
+      const existing = await ctx.prisma.user.findUnique({
+        where: { nickname: input.nickname },
         select: { id: true },
       });
 
@@ -51,7 +77,13 @@ export const authRouter = router({
       });
 
       console.log(`[Dev] 인증 번호: ${code}`);
-      sendVerificationEmail(input.email, code).catch(console.error);
+
+      try {
+        await sendVerificationEmail(input.email, code);
+      } catch (error) {
+        console.error('[Email] Failed to send verification email:', error);
+        throw Errors.emailSendFailed();
+      }
 
       return { success: true, message: '인증 번호가 발송되었습니다.' };
     }),
@@ -95,6 +127,7 @@ export const authRouter = router({
     .input(
       z.object({
         email: z.string().email('유효한 이메일을 입력해주세요.'),
+        nickname: nicknameSchema,
         password: z.string().min(8, '비밀번호는 8자 이상이어야 합니다.').max(100),
       }),
     )
@@ -105,6 +138,14 @@ export const authRouter = router({
 
       if (existing) {
         throw Errors.conflict('이미 사용 중인 이메일입니다.');
+      }
+
+      const existingNickname = await ctx.prisma.user.findUnique({
+        where: { nickname: input.nickname },
+      });
+
+      if (existingNickname) {
+        throw Errors.conflict('이미 사용 중인 닉네임입니다.');
       }
 
       // 이메일 인증 여부 검증
@@ -120,9 +161,10 @@ export const authRouter = router({
       const user = await ctx.prisma.user.create({
         data: {
           email: input.email,
+          nickname: input.nickname,
           password: hashedPassword,
         },
-        select: { id: true, email: true, createdAt: true },
+        select: { id: true, email: true, nickname: true, createdAt: true },
       });
 
       // 가입 완료 후 EmailVerification 레코드 삭제
@@ -145,6 +187,7 @@ export const authRouter = router({
         user: {
           id: user.id,
           email: user.email,
+          nickname: user.nickname,
         },
         message: '회원가입이 완료되었습니다.',
       };
@@ -188,6 +231,7 @@ export const authRouter = router({
         user: {
           id: user.id,
           email: user.email,
+          nickname: user.nickname,
         },
       };
     }),
@@ -240,6 +284,7 @@ export const authRouter = router({
         user: {
           id: user.id,
           email: user.email,
+          nickname: user.nickname,
         },
         message: '비밀번호가 성공적으로 변경되었습니다.',
       };
@@ -293,7 +338,12 @@ export const authRouter = router({
   }),
 
   // ── 현재 사용자 정보 ──
-  me: protectedProcedure.query(({ ctx }) => {
-    return ctx.user;
+  me: protectedProcedure.query(async ({ ctx }) => {
+    const user = await ctx.prisma.user.findUnique({
+      where: { id: ctx.user.id },
+      select: { id: true, email: true, nickname: true },
+    });
+
+    return user;
   }),
 });

@@ -1,11 +1,22 @@
 import { TRPCError } from '@trpc/server';
 
+export const APP_ERROR_CODE = {
+  EMAIL_SEND_FAILED: 'EMAIL_SEND_FAILED',
+} as const;
+
+export type AppErrorCode =
+  (typeof APP_ERROR_CODE)[keyof typeof APP_ERROR_CODE];
+
 export class AppError extends TRPCError {
+  readonly appCode?: AppErrorCode;
+
   constructor(
     code: TRPCError['code'],
     message: string,
+    appCode?: AppErrorCode,
   ) {
     super({ code, message });
+    this.appCode = appCode;
   }
 }
 
@@ -22,4 +33,8 @@ export const Errors = {
   conflict: (message: string) => new AppError('CONFLICT', message),
 
   badRequest: (message: string) => new AppError('BAD_REQUEST', message),
+
+  emailSendFailed: (
+    message = '인증 메일 발송에 실패했습니다. 잠시 후 다시 시도해 주세요.',
+  ) => new AppError('BAD_REQUEST', message, APP_ERROR_CODE.EMAIL_SEND_FAILED),
 } as const;

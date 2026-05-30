@@ -21,8 +21,8 @@ const Page = () => {
 
       <dl className="grid grid-cols-1 gap-4">
         <div>
-          <dt className="text-sm text-muted-foreground">사용자명</dt>
-          <dd className="font-medium">{user.username}</dd>
+          <dt className="text-sm text-muted-foreground">닉네임</dt>
+          <dd className="font-medium">{user.nickname}</dd>
         </div>
 
         <div>

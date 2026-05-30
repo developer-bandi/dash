@@ -17,3 +17,17 @@ export const zodRequiredValidLength = (keyword: string, length: number) =>
   zodRequiredString(keyword).pipe(
     z.string().length(length, `${keyword}는 ${length}자리 입니다.`),
   )
+
+export const zodValidNickname = () =>
+  z
+    .string()
+    .trim()
+    .min(1, '닉네임은 필수 값입니다.')
+    .max(9, '닉네임은 10자 미만이어야 합니다.')
+    .regex(
+      /^[a-zA-Z0-9가-힣_]+$/,
+      '닉네임은 한글, 영문, 숫자, 밑줄(_)만 사용할 수 있습니다.',
+    )
+
+export const zodRequiredValidNickname = () =>
+  zodRequiredString('닉네임').pipe(zodValidNickname())

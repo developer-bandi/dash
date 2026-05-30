@@ -3,7 +3,7 @@ import FunnelContext from './context'
 import Step, { type StepProps } from './FunnelStep'
 
 type FunnelProps = {
-  initialStep: string
+  initialStep?: string
   children: React.ReactNode
 }
 

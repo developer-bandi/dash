@@ -1,7 +1,18 @@
 import { initTRPC, TRPCError } from '@trpc/server';
 import type { Context } from './context.js';
+import { AppError } from '../utils/errors.js';
 
-export const t = initTRPC.context<Context>().create();
+export const t = initTRPC.context<Context>().create({
+  errorFormatter({ shape, error }) {
+    return {
+      ...shape,
+      data: {
+        ...shape.data,
+        appCode: error instanceof AppError ? error.appCode : undefined,
+      },
+    };
+  },
+});
 
 export const isAuthed = t.middleware(({ ctx, next }) => {
   if (!ctx.user) {

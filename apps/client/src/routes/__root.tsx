@@ -9,7 +9,7 @@ import { Header } from '@/components'
 
 interface AuthState {
   isAuth: boolean
-  user: { id: string; username: string; email: string } | null
+  user: { id: string; nickname: string; email: string } | null
   login: (username: string, password: string) => Promise<void>
   logout: () => void
 }

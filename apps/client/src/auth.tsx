@@ -11,7 +11,7 @@ import { Spinner } from './ui/spinner'
 
 interface User {
   id: string
-  username: string
+  nickname: string
   email: string
 }
 
@@ -19,7 +19,7 @@ interface AuthState {
   isAuth: boolean
   user: User | null
   login: (email: string, password: string) => Promise<void>
-  register: (email: string, password: string) => Promise<void>
+  register: (email: string, nickname: string, password: string) => Promise<void>
   resetPassword: (email: string, password: string) => Promise<void>
   logout: () => Promise<void>
   refreshAccessToken: () => Promise<string | null>
@@ -56,7 +56,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (token) {
         try {
           const userData = await trpcBasicClient.auth.me.query()
-          setUser(userData as any)
+          setUser(userData)
           setIsAuth(true)
         } catch {
           setIsAuth(false)
@@ -67,7 +67,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setIsLoading(false)
     }
 
-    initAuth()
+    void initAuth()
   }, [])
 
   const login = async (email: string, password: string) => {
@@ -77,18 +77,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     })
 
     setAccessToken(response.accessToken)
-    setUser(response.user as any)
+    setUser(response.user)
     setIsAuth(true)
   }
 
-  const register = async (email: string, password: string) => {
+  const register = async (
+    email: string,
+    nickname: string,
+    password: string,
+  ) => {
     const response = await trpcBasicClient.auth.register.mutate({
       email,
+      nickname,
       password,
     })
 
     setAccessToken(response.accessToken)
-    setUser(response.user as any)
+    setUser(response.user)
     setIsAuth(true)
   }
 
@@ -99,7 +104,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     })
 
     setAccessToken(response.accessToken)
-    setUser(response.user as any)
+    setUser(response.user)
     setIsAuth(true)
   }
 

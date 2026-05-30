@@ -7,6 +7,7 @@ const useInputPassword = () => {
   const { register } = useAuth()
   const navigate = useNavigate()
   const email = useRegisterStore((state) => state.email)
+  const nickname = useRegisterStore((state) => state.nickname)
 
   return useAppForm({
     defaultValues: {
@@ -15,7 +16,7 @@ const useInputPassword = () => {
     },
     onSubmit: async ({ value }) => {
       try {
-        await register(email, value.password)
+        await register(email, nickname, value.password)
         await navigate({ to: '/' })
       } catch (error) {
         console.error('Registration failed:', error)
