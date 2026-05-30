@@ -1,20 +1,29 @@
+import { useEffect } from 'react'
 import { useAppForm } from '@/form'
+import { Route } from '@/routes/_authenticated.post.list'
 import { useNavigate } from '@tanstack/react-router'
 
 const useSearch = () => {
+  const { category, keyword } = Route.useSearch()
   const navigate = useNavigate({ from: '/post/list' })
 
   const form = useAppForm({
-    defaultValues: { category: '', keyword: '' },
-    onSubmit: ({ value }) =>
-      navigate({
-        search: (prev) => ({
-          ...prev,
-          category: value.category,
-          keyword: value.keyword,
-        }),
-      }),
+    defaultValues: {
+      keyword: keyword ?? '',
+    },
+    onSubmit: async ({ value }) => {
+      await navigate({
+        search: {
+          category,
+          keyword: value.keyword || undefined,
+        },
+      })
+    },
   })
+
+  useEffect(() => {
+    form.setFieldValue('keyword', keyword ?? '')
+  }, [keyword, form])
 
   return form
 }

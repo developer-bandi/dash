@@ -47,7 +47,7 @@ const Items = () => {
   }
 
   return (
-    <>
+    <div>
       <ul className="space-y-4">
         {posts.map((p) => (
           <li
@@ -71,7 +71,7 @@ const Items = () => {
           <Spinner className="size-6" />
         </div>
       )}
-    </>
+    </div>
   )
 }
 

@@ -1,7 +1,14 @@
 import { useAuth } from '@/auth'
 import { useNavigate } from '@tanstack/react-router'
-import { toast } from 'sonner'
 import { useAppForm } from '@/form'
+import {
+  getLocalStorageItem,
+  hasLocalStorageItem,
+  removeLocalStorageItem,
+  setLocalStorageItem,
+} from '@/utils/localStorage'
+
+const SAVED_EMAIL_KEY = 'savedEmail'
 
 const useLoginForm = () => {
   const { login } = useAuth()
@@ -9,24 +16,20 @@ const useLoginForm = () => {
 
   return useAppForm({
     defaultValues: {
-      email: window.localStorage.getItem('savedEmail') ?? '',
+      email: getLocalStorageItem(SAVED_EMAIL_KEY) ?? '',
       password: '',
-      saveEmail: !!window.localStorage.getItem('savedEmail'),
+      saveEmail: hasLocalStorageItem(SAVED_EMAIL_KEY),
     },
     onSubmit: async ({ value }) => {
-      try {
-        await login(value.email, value.password)
-      } catch (e: any) {
-        toast.error(e.message)
-        return
-      }
+      await login(value.email, value.password)
 
       if (value.saveEmail) {
-        window.localStorage.setItem('savedEmail', value.email)
+        setLocalStorageItem(SAVED_EMAIL_KEY, value.email)
       } else {
-        window.localStorage.removeItem('savedEmail')
+        removeLocalStorageItem(SAVED_EMAIL_KEY)
       }
-      navigate({ to: '/' })
+
+      void navigate({ to: '/' })
     },
   })
 }

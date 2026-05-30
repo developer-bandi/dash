@@ -1,6 +1,6 @@
 import { useState, Children, isValidElement } from 'react'
 import FunnelContext from './context'
-import Step, { type StepProps } from './FunnelStep'
+import { type StepProps } from './FunnelStep'
 
 type FunnelProps = {
   initialStep?: string

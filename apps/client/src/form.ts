@@ -5,6 +5,7 @@ import InputFieldWithPasswordToggle from '@/components/FormField/InputFieldWithP
 import SubmitButton from '@/components/FormField/SubmitButton'
 import SelectField from '@/components/FormField/SelectField'
 import { createFormHookContexts } from '@tanstack/react-form'
+import InputFieldWithIconButton from '@/components/FormField/InputFieldWithIconButton'
 
 export const { fieldContext, formContext, useFieldContext, useFormContext } =
   createFormHookContexts()
@@ -17,6 +18,7 @@ export const { useAppForm } = createFormHook({
     CheckBoxField,
     SelectField,
     InputFieldWithPasswordToggle,
+    InputFieldWithIconButton,
   },
   formComponents: { SubmitButton },
 })

@@ -3,6 +3,7 @@ import Button from '@/ui'
 import { Textarea } from '@/ui'
 import { trpcBasicClient } from '@/utils/trpc'
 import { useParams } from '@tanstack/react-router'
+import Comment from './sections/Comment'
 
 type Post = {
   id: string
@@ -116,17 +117,16 @@ const Page = () => {
         dangerouslySetInnerHTML={{ __html: post.content }}
       />
 
-      <div className="flex gap-2 mb-6">
-        <Button onClick={handleToggleLike}>
+      <div className="flex gap-2 mb-6 justify-center">
+        <Button onClick={handleToggleLike} variant={'outline'}>
           {liked ? '좋아요 취소' : '좋아요'}
         </Button>
-        <Button onClick={handleToggleBookmark}>
+        <Button onClick={handleToggleBookmark} variant={'outline'}>
           {bookmarked ? '북마크 취소' : '북마크'}
         </Button>
       </div>
 
       <section>
-        <h2 className="text-xl font-semibold mb-2">댓글</h2>
         <form onSubmit={handleAddComment} className="mb-4">
           <Textarea
             value={commentText}
@@ -137,17 +137,7 @@ const Page = () => {
           </div>
         </form>
 
-        <ul className="space-y-3">
-          {comments.map((c) => (
-            <li key={c.id} className="p-3 border rounded">
-              <div className="text-sm text-muted-foreground">
-                {c.user?.email ?? '익명'} •{' '}
-                {new Date(c.createdAt).toLocaleString()}
-              </div>
-              <div className="mt-1">{c.content}</div>
-            </li>
-          ))}
-        </ul>
+        <Comment />
       </section>
     </div>
   )

@@ -6,14 +6,13 @@ import {
   DropdownMenuTrigger,
 } from '@/ui/dropdown-menu'
 import { useAuth } from '@/auth'
-import { useNavigate } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router'
 import Button from '@/ui'
 import { UserRound } from 'lucide-react'
 import { BookTextIcon, LogOutIcon, UserIcon } from 'lucide-react'
 
 const User = () => {
   const { logout } = useAuth()
-  const navigate = useNavigate()
 
   return (
     <DropdownMenu>
@@ -23,33 +22,18 @@ const User = () => {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => navigate({ to: '/user/info' })}>
-          <UserIcon />내 정보
+        <DropdownMenuItem>
+          <Link to="/user/info" className="flex items-center gap-2">
+            <UserIcon />내 정보
+          </Link>
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => navigate({ to: '/user/post' })}>
-          <BookTextIcon />내 작성글
+        <DropdownMenuItem>
+          <Link to="/user/post" className="flex items-center gap-2">
+            <BookTextIcon />내 작성글
+          </Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem
-          variant="destructive"
-          onClick={async () => {
-            try {
-              await logout()
-            } catch (err) {
-              toast.error(
-                '서버 에러가 발생하였습니다. \n지속적으로 발생할경우 고객센터로 문의해주세요',
-              )
-              return
-            }
-
-            try {
-              await navigate({ to: '/login', replace: true })
-            } catch (err) {
-              console.error('navigate error', err)
-              return
-            }
-          }}
-        >
+        <DropdownMenuItem variant="destructive" onClick={() => void logout()}>
           <LogOutIcon />
           로그아웃
         </DropdownMenuItem>

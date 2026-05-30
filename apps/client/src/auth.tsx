@@ -8,6 +8,8 @@ import React, {
 import { trpcBasicClient } from './utils/trpc'
 import { setAccessToken } from './utils/accessToken'
 import { Spinner } from './ui/spinner'
+import { isTRPCClientError } from '@trpc/client'
+import { toast } from 'sonner'
 
 interface User {
   id: string
@@ -71,14 +73,44 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const login = async (email: string, password: string) => {
-    const response = await trpcBasicClient.auth.login.mutate({
-      email,
-      password,
-    })
+    try {
+      const response = await trpcBasicClient.auth.login.mutate({
+        email,
+        password,
+      })
 
-    setAccessToken(response.accessToken)
-    setUser(response.user)
-    setIsAuth(true)
+      setAccessToken(response.accessToken)
+      setUser(response.user)
+      setIsAuth(true)
+    } catch (error) {
+      if (!isTRPCClientError(error)) {
+        throw error
+      }
+
+      const httpStatus = (error.data as { httpStatus?: number } | undefined)
+        ?.httpStatus
+
+      if (httpStatus === 400) {
+        toast.error(error.message)
+        return
+      }
+
+      if (httpStatus === 500) {
+        toast.error(
+          '서버 에러가 발생하였습니다. \n지속적으로 발생할경우 고객센터로 문의해주세요',
+        )
+        return
+      }
+
+      if (httpStatus === 502 || httpStatus === 503 || httpStatus === 504) {
+        toast.error(
+          '서버 에러가 발생하였습니다. 인증 문자를 받았더라도 잠시 후 다시 시도해 주세요.',
+        )
+        return
+      }
+
+      throw error
+    }
   }
 
   const register = async (
@@ -109,11 +141,40 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   const logout = async () => {
-    await trpcBasicClient.auth.logout.mutate()
+    try {
+      await trpcBasicClient.auth.logout.mutate()
+      setAccessToken(null)
+      setUser(null)
+      setIsAuth(false)
+    } catch (error) {
+      if (!isTRPCClientError(error)) {
+        throw error
+      }
 
-    setAccessToken(null)
-    setUser(null)
-    setIsAuth(false)
+      const httpStatus = (error.data as { httpStatus?: number } | undefined)
+        ?.httpStatus
+
+      if (httpStatus === 400) {
+        toast.error(error.message)
+        return
+      }
+
+      if (httpStatus === 500) {
+        toast.error(
+          '서버 에러가 발생하였습니다. \n지속적으로 발생할경우 고객센터로 문의해주세요',
+        )
+        return
+      }
+
+      if (httpStatus === 502 || httpStatus === 503 || httpStatus === 504) {
+        toast.error(
+          '서버 에러가 발생하였습니다. 인증 문자를 받았더라도 잠시 후 다시 시도해 주세요.',
+        )
+        return
+      }
+
+      throw error
+    }
   }
 
   if (isLoading) {

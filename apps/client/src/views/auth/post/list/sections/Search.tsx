@@ -1,44 +1,30 @@
-import Button from '@/ui/Button/Button'
-import useGetCategories from '../hooks/useGetCategories'
 import useSearch from '../hooks/useSearch'
 import { FieldGroup, FieldSet } from '@/ui/field'
+import { SearchIcon } from 'lucide-react'
 
 const Search = () => {
   const form = useSearch()
-  const { data: categories } = useGetCategories()
 
   return (
-    <FieldSet disabled={form.state.isSubmitting}>
+    <FieldSet>
       <form
         onSubmit={(e) => {
           e.preventDefault()
           e.stopPropagation()
-          form.handleSubmit()
+          void form.handleSubmit()
         }}
-        className="flex flex-col gap-3"
       >
         <FieldGroup className="flex flex-row gap-2 mb-4">
           <form.AppField
-            name="category"
+            name="keyword"
             children={(field) => (
-              <field.SelectField
-                placeholder="게시판을 선택하세요"
-                items={
-                  categories?.map((category) => ({
-                    value: category.id,
-                    label: category.label,
-                  })) ?? []
-                }
+              <field.InputFieldWithIconButton
+                placeholder="제목 / 내용 키워드를 입력하세요"
+                icon={<SearchIcon />}
+                onClickButton={() => void form.handleSubmit()}
               />
             )}
           />
-          <form.AppField
-            name="keyword"
-            children={(field) => (
-              <field.InputField placeholder="이메일을 입력하세요" />
-            )}
-          />
-          <Button type="submit">검색</Button>
         </FieldGroup>
       </form>
     </FieldSet>
