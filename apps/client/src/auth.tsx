@@ -87,29 +87,41 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         throw error
       }
 
-      const httpStatus = (error.data as { httpStatus?: number } | undefined)
-        ?.httpStatus
-
-      if (httpStatus === 400) {
-        toast.error(error.message)
+      if (!error.data) {
+        toast.error('네트워크 연결을 확인해 주세요.')
         return
       }
 
-      if (httpStatus === 500) {
+      const data = error.data as {
+        requestId?: string
+        appCode?: string
+        httpStatus?: number
+      }
+      const { requestId, appCode } = data
+
+      if (data.httpStatus === 401) {
+        if (appCode === 'INVALID_CREDENTIALS') {
+          toast.error('이메일 또는 비밀번호가 일치하지 않습니다.')
+          return
+        }
+      }
+
+      if (
+        data.httpStatus === 408 ||
+        data.httpStatus === 429 ||
+        data.httpStatus === 502 ||
+        data.httpStatus === 503 ||
+        data.httpStatus === 504
+      ) {
         toast.error(
-          '서버 에러가 발생하였습니다. \n지속적으로 발생할경우 고객센터로 문의해주세요',
+          `서버 에러가 발생하였습니다. 잠시 후 다시 시도해 주세요.\n(문의 코드: ${requestId})`,
         )
         return
       }
 
-      if (httpStatus === 502 || httpStatus === 503 || httpStatus === 504) {
-        toast.error(
-          '서버 에러가 발생하였습니다. 인증 문자를 받았더라도 잠시 후 다시 시도해 주세요.',
-        )
-        return
-      }
-
-      throw error
+      toast.error(
+        `오류가 발생했습니다. 문제가 지속되면 고객센터로 문의해 주세요.\n(문의 코드: ${requestId})`,
+      )
     }
   }
 
@@ -118,26 +130,124 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     nickname: string,
     password: string,
   ) => {
-    const response = await trpcBasicClient.auth.register.mutate({
-      email,
-      nickname,
-      password,
-    })
+    try {
+      const response = await trpcBasicClient.auth.register.mutate({
+        email,
+        nickname,
+        password,
+      })
 
-    setAccessToken(response.accessToken)
-    setUser(response.user)
-    setIsAuth(true)
+      setAccessToken(response.accessToken)
+      setUser(response.user)
+      setIsAuth(true)
+    } catch (error) {
+      if (!isTRPCClientError(error)) {
+        throw error
+      }
+
+      if (!error.data) {
+        toast.error('네트워크 연결을 확인해 주세요.')
+        return
+      }
+
+      const data = error.data as {
+        requestId?: string
+        appCode?: string
+        httpStatus?: number
+      }
+      const { requestId, appCode } = data
+
+      if (data.httpStatus === 400) {
+        if (appCode === 'VERIFICATION_NOT_FOUND') {
+          toast.error('이메일 인증이 완료되지 않았습니다.')
+          return
+        }
+      }
+
+      if (data.httpStatus === 409) {
+        toast.error(error.message)
+        return
+      }
+
+      if (
+        data.httpStatus === 408 ||
+        data.httpStatus === 429 ||
+        data.httpStatus === 502 ||
+        data.httpStatus === 503 ||
+        data.httpStatus === 504
+      ) {
+        toast.error(
+          `서버 에러가 발생하였습니다. 잠시 후 다시 시도해 주세요.\n(문의 코드: ${requestId})`,
+        )
+        return
+      }
+
+      toast.error(
+        `오류가 발생했습니다. 문제가 지속되면 고객센터로 문의해 주세요.\n(문의 코드: ${requestId})`,
+      )
+    }
   }
 
   const resetPassword = async (email: string, password: string) => {
-    const response = await trpcBasicClient.auth.resetPassword.mutate({
-      email,
-      password,
-    })
+    try {
+      const response = await trpcBasicClient.auth.resetPassword.mutate({
+        email,
+        password,
+      })
 
-    setAccessToken(response.accessToken)
-    setUser(response.user)
-    setIsAuth(true)
+      setAccessToken(response.accessToken)
+      setUser(response.user)
+      setIsAuth(true)
+    } catch (error) {
+      if (!isTRPCClientError(error)) {
+        throw error
+      }
+
+      if (!error.data) {
+        toast.error('네트워크 연결을 확인해 주세요.')
+        return
+      }
+
+      const data = error.data as {
+        requestId?: string
+        appCode?: string
+        httpStatus?: number
+      }
+      const { requestId, appCode } = data
+
+      if (data.httpStatus === 400) {
+        if (appCode === 'VERIFICATION_NOT_FOUND') {
+          toast.error(
+            '이메일 인증이 완료되지 않았습니다. 인증을 다시 진행해 주세요.',
+          )
+          return
+        }
+      }
+
+      if (data.httpStatus === 404) {
+        if (appCode === 'USER_NOT_FOUND') {
+          toast.error('가입된 이메일이 아닙니다.')
+          return
+        }
+      }
+
+      if (
+        data.httpStatus === 408 ||
+        data.httpStatus === 429 ||
+        data.httpStatus === 502 ||
+        data.httpStatus === 503 ||
+        data.httpStatus === 504
+      ) {
+        toast.error(
+          `서버 에러가 발생하였습니다. 잠시 후 다시 시도해 주세요.\n(문의 코드: ${requestId})`,
+        )
+        return
+      }
+
+      toast.error(
+        `오류가 발생했습니다. 문제가 지속되면 고객센터로 문의해 주세요.\n(문의 코드: ${requestId})`,
+      )
+    }
   }
 
   const logout = async () => {

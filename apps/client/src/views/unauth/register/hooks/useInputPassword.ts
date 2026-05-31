@@ -15,12 +15,8 @@ const useInputPassword = () => {
       passwordConfirmation: '',
     },
     onSubmit: async ({ value }) => {
-      try {
-        await register(email, nickname, value.password)
-        await navigate({ to: '/' })
-      } catch (error) {
-        console.error('Registration failed:', error)
-      }
+      await register(email, nickname, value.password)
+      await navigate({ to: '/' })
     },
   })
 }

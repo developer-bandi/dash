@@ -48,16 +48,18 @@ const InputFieldWithTextButton = ({
           placeholder={placeholder}
           autoComplete={autoComplete}
         />
-        <InputGroupAddon align="inline-end">
-          <InputGroupButton
-            type="button"
-            variant="ghost"
-            className="underline"
-            onClick={onClickButton}
-          >
-            {buttonText}
-          </InputGroupButton>
-        </InputGroupAddon>
+        {buttonText && (
+          <InputGroupAddon align="inline-end">
+            <InputGroupButton
+              type="button"
+              variant="ghost"
+              className="underline"
+              onClick={onClickButton}
+            >
+              {buttonText}
+            </InputGroupButton>
+          </InputGroupAddon>
+        )}
       </InputGroup>
       {isInvalid && <FieldError errors={field.state.meta.errors} />}
     </Field>

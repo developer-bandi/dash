@@ -1,6 +1,5 @@
-import { z } from 'zod'
-import { trpcBasicClient } from '@/utils/trpc'
 import useInputNickname from '../hooks/useInputNickname'
+import { checkNicknameValidator } from '../utils/checkNicknameValidator'
 import UnauthFormLayout from '@/layout/UnauthLayout/UnauthFormLayout'
 import { zodRequiredValidNickname } from '@/utils/zod'
 
@@ -22,21 +21,7 @@ const InputNickname = () => {
           name="nickname"
           validators={{
             onChange: zodRequiredValidNickname(),
-            onChangeAsync: z.string().refine(
-              async (value) => {
-                const result = zodRequiredValidNickname().safeParse(value)
-                if (!result.success) return true
-
-                const checkResult =
-                  await trpcBasicClient.auth.checkNickname.query({
-                    nickname: value,
-                  })
-                return !checkResult.isDuplicate
-              },
-              {
-                message: '이미 사용 중인 닉네임입니다.',
-              },
-            ),
+            onChangeAsync: checkNicknameValidator,
             onChangeAsyncDebounceMs: 500,
           }}
           children={(field) => (

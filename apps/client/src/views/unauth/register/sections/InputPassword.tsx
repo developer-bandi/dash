@@ -1,6 +1,6 @@
-import { z } from 'zod'
 import useInputPassword from '../hooks/useInputPassword'
 import UnauthFormLayout from '@/layout/UnauthLayout/UnauthFormLayout'
+import { zodRequiredValidPassword } from '@/utils/zod'
 
 const InputPassword = () => {
   const form = useInputPassword()
@@ -12,25 +12,14 @@ const InputPassword = () => {
           <>
             로그인에 사용할
             <br />
-            이메일을 입력해주세요
+            비밀번호를 입력해주세요
           </>
         }
       >
         <form.AppField
           name="password"
           validators={{
-            onChange: z
-              .string()
-              .trim()
-              .min(1, '비밀번호는 필수 값입니다.')
-              .pipe(
-                z
-                  .string()
-                  .regex(
-                    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]).{8,16}$/,
-                    '8~16자의 영문 대/소문자, 숫자, 특수문자를 사용해 주세요.',
-                  ),
-              ),
+            onChange: zodRequiredValidPassword(),
           }}
           children={(field) => (
             <field.InputFieldWithPasswordToggle

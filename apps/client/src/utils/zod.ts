@@ -31,3 +31,14 @@ export const zodValidNickname = () =>
 
 export const zodRequiredValidNickname = () =>
   zodRequiredString('닉네임').pipe(zodValidNickname())
+
+export const zodValidPassword = () =>
+  z
+    .string()
+    .regex(
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]).{8,16}$/,
+      '8~16자의 영문 대/소문자, 숫자, 특수문자를 사용해 주세요.',
+    )
+
+export const zodRequiredValidPassword = () =>
+  zodRequiredString('비밀번호').pipe(zodValidPassword())
