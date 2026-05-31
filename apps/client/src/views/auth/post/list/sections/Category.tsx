@@ -1,10 +1,10 @@
 import useGetCategories from '../hooks/useGetCategories'
-import useSelectCategory from '../hooks/useSelectCategory'
+import useChangeCategory from '../hooks/useChangeCategory'
 import Chip from '@/ui/Chip/Chip'
 
 const Category = () => {
   const { data: categories } = useGetCategories()
-  const { category, selectCategory } = useSelectCategory()
+  const { category, selectCategory } = useChangeCategory()
 
   return (
     <div className="flex flex-wrap gap-2">

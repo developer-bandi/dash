@@ -51,10 +51,6 @@ export const communityRouter = router({
     .input(z.object({ commentId: z.string() }))
     .mutation(({ ctx, input }) => communityService.toggleCommentLike(ctx.prisma, ctx.user!.id, input.commentId)),
 
-  toggleBookmark: protectedProcedure
-    .input(z.object({ postId: z.string() }))
-    .mutation(({ ctx, input }) => communityService.toggleBookmark(ctx.prisma, ctx.user!.id, input.postId)),
-
   // 조회수 증가 (공개)
   incrementView: publicProcedure
     .input(z.object({ postId: z.string() }))

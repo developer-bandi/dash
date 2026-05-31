@@ -10,6 +10,7 @@ import { setAccessToken } from './utils/accessToken'
 import { Spinner } from './ui/spinner'
 import { isTRPCClientError } from '@trpc/client'
 import { toast } from 'sonner'
+import router from './router'
 
 interface User {
   id: string
@@ -256,6 +257,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setAccessToken(null)
       setUser(null)
       setIsAuth(false)
+      void router.navigate({ to: '/login' })
     } catch (error) {
       if (!isTRPCClientError(error)) {
         throw error

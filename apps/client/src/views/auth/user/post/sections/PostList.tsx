@@ -1,28 +1,21 @@
-import { useEffect, useRef } from 'react'
-import { useNavigate } from '@tanstack/react-router'
-import useMyPosts from '../hooks/useMyPosts'
+import usePostListInfinite from '../hooks/usePostListInfinite'
+import useIntersectionObserver from '../hooks/useIntersectionObserver'
+import useGoToPost from '../hooks/useGoToPost'
 import Badge from '@/ui/Badge/Badge'
 import Title from '@/ui/Typography/Title'
 import { Spinner } from '@/ui/spinner'
 
 const PostList = () => {
   const { data, isPending, isFetchingNextPage, hasNextPage, fetchNextPage } =
-    useMyPosts()
-  const navigate = useNavigate()
-  const sentinelRef = useRef<HTMLDivElement>(null)
+    usePostListInfinite()
+
+  const sentinelRef = useIntersectionObserver({
+    enabled: hasNextPage && !isFetchingNextPage,
+    onIntersect: () => void fetchNextPage(),
+  })
+
+  const goTo = useGoToPost()
   const posts = data?.pages.flatMap((page) => page.items) ?? []
-
-  useEffect(() => {
-    const sentinel = sentinelRef.current
-    if (!sentinel || !hasNextPage || isFetchingNextPage) return
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry?.isIntersecting) void fetchNextPage()
-    })
-
-    observer.observe(sentinel)
-    return () => observer.disconnect()
-  }, [fetchNextPage, hasNextPage, isFetchingNextPage])
 
   if (isPending) {
     return (
@@ -47,9 +40,7 @@ const PostList = () => {
           <li
             key={p.id}
             className="flex flex-col gap-2 border-b cursor-pointer py-4"
-            onClick={() =>
-              void navigate({ to: '/post/$id', params: { id: p.id } })
-            }
+            onClick={() => goTo(p.id)}
           >
             <Badge variant="secondary">{p.board}</Badge>
             <Title level={4}>{p.title}</Title>

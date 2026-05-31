@@ -1,34 +1,20 @@
-import { useEffect, useRef } from 'react'
-import { Route } from '@/routes/_authenticated.post.list'
 import usePostListInfinite from '../hooks/usePostListInfinite'
+import useIntersectionObserver from '../hooks/useIntersectionObserver'
+import useGoToPost from '../hooks/useGoToPost'
 import Badge from '@/ui/Badge/Badge'
 import Title from '@/ui/Typography/Title'
 import { Spinner } from '@/ui/spinner'
 
 const Items = () => {
-  const { category, keyword } = Route.useSearch()
   const { data, isPending, isFetchingNextPage, hasNextPage, fetchNextPage } =
-    usePostListInfinite({ category, keyword })
+    usePostListInfinite()
+  const sentinelRef = useIntersectionObserver({
+    enabled: hasNextPage && !isFetchingNextPage,
+    onIntersect: () => void fetchNextPage(),
+  })
+  const goTo = useGoToPost()
 
-  const sentinelRef = useRef<HTMLDivElement>(null)
-  const navigate = Route.useNavigate()
   const posts = data?.pages.flatMap((page) => page.items) ?? []
-
-  useEffect(() => {
-    const sentinel = sentinelRef.current
-    if (!sentinel || !hasNextPage || isFetchingNextPage) return
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry?.isIntersecting) void fetchNextPage()
-    })
-
-    observer.observe(sentinel)
-    return () => observer.disconnect()
-  }, [fetchNextPage, hasNextPage, isFetchingNextPage])
-
-  const goTo = (id: string) => {
-    void navigate({ to: '/post/$id', params: { id } })
-  }
 
   if (isPending) {
     return (

@@ -3,7 +3,7 @@ import { useAppForm } from '@/form'
 import { Route } from '@/routes/_authenticated.post.list'
 import { useNavigate } from '@tanstack/react-router'
 
-const useSearch = () => {
+const useChangeKeyword = () => {
   const { category, keyword } = Route.useSearch()
   const navigate = useNavigate({ from: '/post/list' })
 
@@ -28,4 +28,4 @@ const useSearch = () => {
   return form
 }
 
-export default useSearch
+export default useChangeKeyword

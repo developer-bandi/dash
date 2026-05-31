@@ -13,7 +13,6 @@ import {
   UserIcon,
   FileTextIcon,
   MessageSquareIcon,
-  BookmarkIcon,
 } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
 
@@ -41,11 +40,6 @@ const User = () => {
         <DropdownMenuItem asChild>
           <Link to="/user/comment">
             <MessageSquareIcon />내 댓글
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link to="/user/bookmark">
-            <BookmarkIcon />내 북마크
           </Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />

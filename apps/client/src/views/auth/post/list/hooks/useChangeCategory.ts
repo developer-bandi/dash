@@ -1,6 +1,6 @@
 import { Route } from '@/routes/_authenticated.post.list'
 
-const useSelectCategory = () => {
+const useChangeCategory = () => {
   const { category, keyword } = Route.useSearch()
   const navigate = Route.useNavigate()
 
@@ -16,4 +16,4 @@ const useSelectCategory = () => {
   return { category, selectCategory }
 }
 
-export default useSelectCategory
+export default useChangeCategory

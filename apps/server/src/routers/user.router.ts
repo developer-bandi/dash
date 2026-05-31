@@ -74,15 +74,4 @@ export const userRouter = router({
     .query(({ ctx, input }) =>
       communityService.listMyComments(ctx.prisma, ctx.user.id, input),
     ),
-
-  myBookmarks: protectedProcedure
-    .input(
-      z.object({
-        page: z.number().optional(),
-        pageSize: z.number().optional(),
-      }),
-    )
-    .query(({ ctx, input }) =>
-      communityService.listMyBookmarks(ctx.prisma, ctx.user.id, input),
-    ),
 })

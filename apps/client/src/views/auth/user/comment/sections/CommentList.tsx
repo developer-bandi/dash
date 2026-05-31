@@ -1,27 +1,21 @@
-import { useEffect, useRef } from 'react'
-import { useNavigate } from '@tanstack/react-router'
 import useMyComments from '../hooks/useMyComments'
+import useIntersectionObserver from '../../post/hooks/useIntersectionObserver'
+import useGoToPost from '../../post/hooks/useGoToPost'
 import Badge from '@/ui/Badge/Badge'
+import Title from '@/ui/Typography/Title'
 import { Spinner } from '@/ui/spinner'
 
 const CommentList = () => {
   const { data, isPending, isFetchingNextPage, hasNextPage, fetchNextPage } =
     useMyComments()
-  const navigate = useNavigate()
-  const sentinelRef = useRef<HTMLDivElement>(null)
+
+  const sentinelRef = useIntersectionObserver({
+    enabled: hasNextPage && !isFetchingNextPage,
+    onIntersect: () => void fetchNextPage(),
+  })
+
+  const goTo = useGoToPost()
   const comments = data?.pages.flatMap((page) => page.items) ?? []
-
-  useEffect(() => {
-    const sentinel = sentinelRef.current
-    if (!sentinel || !hasNextPage || isFetchingNextPage) return
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry?.isIntersecting) void fetchNextPage()
-    })
-
-    observer.observe(sentinel)
-    return () => observer.disconnect()
-  }, [fetchNextPage, hasNextPage, isFetchingNextPage])
 
   if (isPending) {
     return (
@@ -46,20 +40,14 @@ const CommentList = () => {
           <li
             key={c.id}
             className="flex flex-col gap-2 border-b cursor-pointer py-4"
-            onClick={() =>
-              void navigate({
-                to: '/post/$id',
-                params: { id: c.post.id },
-              })
-            }
+            onClick={() => goTo(c.post.id)}
           >
             <Badge variant="secondary">{c.post.board}</Badge>
-            <span className="text-sm text-muted-foreground">
-              {c.post.title}
-            </span>
-            <p className="line-clamp-2 break-words">{c.content}</p>
+            <Title level={4}>{c.post.title}</Title>
+            <p className="line-clamp-3 break-words w-full">{c.content}</p>
             <div className="text-sm text-muted-foreground">
-              작성일: {new Date(c.createdAt).toLocaleString()}
+              좋아요: {c._count.likes} • 작성일:{' '}
+              {new Date(c.createdAt).toLocaleString()}
             </div>
           </li>
         ))}

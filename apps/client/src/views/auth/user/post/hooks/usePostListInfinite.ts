@@ -1,15 +1,21 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { trpcBasicClient, trpcQueryClient } from '@/utils/trpc'
+import { useAuth } from '@/auth'
 
 const PAGE_SIZE = 20
 
-const useMyBookmarks = () => {
-  const filters = { pageSize: PAGE_SIZE }
+const usePostListInfinite = () => {
+  const { user } = useAuth()
+
+  const filters = {
+    authorId: user!.id,
+    pageSize: PAGE_SIZE,
+  }
 
   return useInfiniteQuery({
-    queryKey: trpcQueryClient.user.myBookmarks.queryKey(filters),
+    queryKey: trpcQueryClient.community.list.queryKey(filters),
     queryFn: ({ pageParam }) =>
-      trpcBasicClient.user.myBookmarks.query({
+      trpcBasicClient.community.list.query({
         ...filters,
         page: pageParam,
       }),
@@ -21,4 +27,4 @@ const useMyBookmarks = () => {
   })
 }
 
-export default useMyBookmarks
+export default usePostListInfinite

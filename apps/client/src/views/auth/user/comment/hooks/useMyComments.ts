@@ -4,7 +4,9 @@ import { trpcBasicClient, trpcQueryClient } from '@/utils/trpc'
 const PAGE_SIZE = 20
 
 const useMyComments = () => {
-  const filters = { pageSize: PAGE_SIZE }
+  const filters = {
+    pageSize: PAGE_SIZE,
+  }
 
   return useInfiniteQuery({
     queryKey: trpcQueryClient.user.myComments.queryKey(filters),

@@ -18,7 +18,6 @@ import { Route as UnauthFindPasswordRouteImport } from './routes/_unauth.find-pa
 import { Route as AuthenticatedUserPostRouteImport } from './routes/_authenticated.user.post'
 import { Route as AuthenticatedUserInfoRouteImport } from './routes/_authenticated.user.info'
 import { Route as AuthenticatedUserCommentRouteImport } from './routes/_authenticated.user.comment'
-import { Route as AuthenticatedUserBookmarkRouteImport } from './routes/_authenticated.user.bookmark'
 import { Route as AuthenticatedPostListRouteImport } from './routes/_authenticated.post.list'
 import { Route as AuthenticatedPostCreateRouteImport } from './routes/_authenticated.post.create'
 import { Route as AuthenticatedPostIdRouteImport } from './routes/_authenticated.post.$id'
@@ -67,12 +66,6 @@ const AuthenticatedUserCommentRoute =
     path: '/user/comment',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
-const AuthenticatedUserBookmarkRoute =
-  AuthenticatedUserBookmarkRouteImport.update({
-    id: '/user/bookmark',
-    path: '/user/bookmark',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
 const AuthenticatedPostListRoute = AuthenticatedPostListRouteImport.update({
   id: '/post/list',
   path: '/post/list',
@@ -97,7 +90,6 @@ export interface FileRoutesByFullPath {
   '/post/$id': typeof AuthenticatedPostIdRoute
   '/post/create': typeof AuthenticatedPostCreateRoute
   '/post/list': typeof AuthenticatedPostListRoute
-  '/user/bookmark': typeof AuthenticatedUserBookmarkRoute
   '/user/comment': typeof AuthenticatedUserCommentRoute
   '/user/info': typeof AuthenticatedUserInfoRoute
   '/user/post': typeof AuthenticatedUserPostRoute
@@ -110,7 +102,6 @@ export interface FileRoutesByTo {
   '/post/$id': typeof AuthenticatedPostIdRoute
   '/post/create': typeof AuthenticatedPostCreateRoute
   '/post/list': typeof AuthenticatedPostListRoute
-  '/user/bookmark': typeof AuthenticatedUserBookmarkRoute
   '/user/comment': typeof AuthenticatedUserCommentRoute
   '/user/info': typeof AuthenticatedUserInfoRoute
   '/user/post': typeof AuthenticatedUserPostRoute
@@ -126,7 +117,6 @@ export interface FileRoutesById {
   '/_authenticated/post/$id': typeof AuthenticatedPostIdRoute
   '/_authenticated/post/create': typeof AuthenticatedPostCreateRoute
   '/_authenticated/post/list': typeof AuthenticatedPostListRoute
-  '/_authenticated/user/bookmark': typeof AuthenticatedUserBookmarkRoute
   '/_authenticated/user/comment': typeof AuthenticatedUserCommentRoute
   '/_authenticated/user/info': typeof AuthenticatedUserInfoRoute
   '/_authenticated/user/post': typeof AuthenticatedUserPostRoute
@@ -141,7 +131,6 @@ export interface FileRouteTypes {
     | '/post/$id'
     | '/post/create'
     | '/post/list'
-    | '/user/bookmark'
     | '/user/comment'
     | '/user/info'
     | '/user/post'
@@ -154,7 +143,6 @@ export interface FileRouteTypes {
     | '/post/$id'
     | '/post/create'
     | '/post/list'
-    | '/user/bookmark'
     | '/user/comment'
     | '/user/info'
     | '/user/post'
@@ -169,7 +157,6 @@ export interface FileRouteTypes {
     | '/_authenticated/post/$id'
     | '/_authenticated/post/create'
     | '/_authenticated/post/list'
-    | '/_authenticated/user/bookmark'
     | '/_authenticated/user/comment'
     | '/_authenticated/user/info'
     | '/_authenticated/user/post'
@@ -246,13 +233,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedUserCommentRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
-    '/_authenticated/user/bookmark': {
-      id: '/_authenticated/user/bookmark'
-      path: '/user/bookmark'
-      fullPath: '/user/bookmark'
-      preLoaderRoute: typeof AuthenticatedUserBookmarkRouteImport
-      parentRoute: typeof AuthenticatedRoute
-    }
     '/_authenticated/post/list': {
       id: '/_authenticated/post/list'
       path: '/post/list'
@@ -281,7 +261,6 @@ interface AuthenticatedRouteChildren {
   AuthenticatedPostIdRoute: typeof AuthenticatedPostIdRoute
   AuthenticatedPostCreateRoute: typeof AuthenticatedPostCreateRoute
   AuthenticatedPostListRoute: typeof AuthenticatedPostListRoute
-  AuthenticatedUserBookmarkRoute: typeof AuthenticatedUserBookmarkRoute
   AuthenticatedUserCommentRoute: typeof AuthenticatedUserCommentRoute
   AuthenticatedUserInfoRoute: typeof AuthenticatedUserInfoRoute
   AuthenticatedUserPostRoute: typeof AuthenticatedUserPostRoute
@@ -291,7 +270,6 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedPostIdRoute: AuthenticatedPostIdRoute,
   AuthenticatedPostCreateRoute: AuthenticatedPostCreateRoute,
   AuthenticatedPostListRoute: AuthenticatedPostListRoute,
-  AuthenticatedUserBookmarkRoute: AuthenticatedUserBookmarkRoute,
   AuthenticatedUserCommentRoute: AuthenticatedUserCommentRoute,
   AuthenticatedUserInfoRoute: AuthenticatedUserInfoRoute,
   AuthenticatedUserPostRoute: AuthenticatedUserPostRoute,

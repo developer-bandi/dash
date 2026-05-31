@@ -131,7 +131,7 @@ export async function listComments(
   return prisma.comment.findMany({ where: { postId }, orderBy: { createdAt: 'asc' }, include: { user: { select: { id: true, email: true } }, _count: { select: { likes: true } } } });
 }
 
-// Likes & Bookmarks (toggles)
+// Likes (toggles)
 export async function getUserPostEngagement(
   prisma: PrismaClient,
   userId: string,
@@ -143,18 +143,12 @@ export async function getUserPostEngagement(
   })
   if (!post) throw Errors.notFound('게시글')
 
-  const [like, bookmark] = await Promise.all([
-    prisma.postLike.findUnique({
-      where: { postId_userId: { postId, userId } },
-    }),
-    prisma.postBookmark.findUnique({
-      where: { postId_userId: { postId, userId } },
-    }),
-  ])
+  const like = await prisma.postLike.findUnique({
+    where: { postId_userId: { postId, userId } },
+  })
 
   return {
     liked: !!like,
-    bookmarked: !!bookmark,
   }
 }
 
@@ -178,16 +172,6 @@ export async function toggleCommentLike(prisma: PrismaClient, userId: string, co
   return { liked: true };
 }
 
-export async function toggleBookmark(prisma: PrismaClient, userId: string, postId: string) {
-  const existing = await prisma.postBookmark.findUnique({ where: { postId_userId: { postId, userId } } }).catch(() => null);
-  if (existing) {
-    await prisma.postBookmark.delete({ where: { id: existing.id } });
-    return { bookmarked: false };
-  }
-  await prisma.postBookmark.create({ data: { postId, userId } });
-  return { bookmarked: true };
-}
-
 export async function listMyComments(
   prisma: PrismaClient,
   userId: string,
@@ -208,35 +192,6 @@ export async function listMyComments(
       },
     }),
     prisma.comment.count({ where: { userId } }),
-  ]);
-
-  return { items, total, page, pageSize };
-}
-
-export async function listMyBookmarks(
-  prisma: PrismaClient,
-  userId: string,
-  opts: { page?: number; pageSize?: number },
-) {
-  const page = opts.page && opts.page > 0 ? opts.page : 1;
-  const pageSize = opts.pageSize && opts.pageSize > 0 ? opts.pageSize : 20;
-
-  const [items, total] = await Promise.all([
-    prisma.postBookmark.findMany({
-      where: { userId },
-      orderBy: { createdAt: 'desc' },
-      skip: (page - 1) * pageSize,
-      take: pageSize,
-      include: {
-        post: {
-          include: {
-            author: { select: { id: true, email: true } },
-            _count: { select: { comments: true, likes: true, bookmarks: true } },
-          },
-        },
-      },
-    }),
-    prisma.postBookmark.count({ where: { userId } }),
   ]);
 
   return { items, total, page, pageSize };

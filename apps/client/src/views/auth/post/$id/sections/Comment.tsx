@@ -1,52 +1,15 @@
-import { useAppForm } from '@/form'
-import { trpcQueryClient } from '@/utils/trpc'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useParams } from '@tanstack/react-router'
 import Title from '@/ui/Typography/Title'
 import { FieldGroup, FieldSet } from '@/ui/field'
 import { zodRequiredString } from '@/utils/zod'
+import useGetComments from '../hooks/useGetComments'
+import useCreateComment from '../hooks/useCreateComment'
 
 const Comment = () => {
-  const { id } = useParams({ from: '/_authenticated/post/$id' })
-  const queryClient = useQueryClient()
-
-  const { data } = useQuery(
-    trpcQueryClient.community.listComments.queryOptions({ postId: id }),
-  )
-
-  const createCommentMutation = useMutation(
-    trpcQueryClient.community.createComment.mutationOptions(),
-  )
-
-  const form = useAppForm({
-    defaultValues: {
-      comment: '',
-    },
-    onSubmit: ({ value }) => {
-      const content = value.comment.trim()
-      if (!content) return
-
-      return createCommentMutation.mutateAsync(
-        {
-          postId: id,
-          content,
-        },
-        {
-          onSuccess: () => {
-            form.setFieldValue('comment', '')
-            void queryClient.invalidateQueries({
-              queryKey: trpcQueryClient.community.listComments.queryKey({
-                postId: id,
-              }),
-            })
-          },
-        },
-      )
-    },
-  })
+  const { data } = useGetComments()
+  const form = useCreateComment()
 
   return (
-    <section>
+    <section className="mt-6 flex flex-col gap-4">
       <Title level={3}>댓글</Title>
       <FieldSet disabled={form.state.isSubmitting}>
         <form

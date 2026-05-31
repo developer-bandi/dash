@@ -1,14 +1,11 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { trpcBasicClient, trpcQueryClient } from '@/utils/trpc'
+import { Route } from '@/routes/_authenticated.post.list'
 
-const PAGE_SIZE = 20
+const PAGE_SIZE = 10
 
-type PostListFilters = {
-  category?: string
-  keyword?: string
-}
-
-const usePostListInfinite = ({ category, keyword }: PostListFilters) => {
+const usePostListInfinite = () => {
+  const { category, keyword } = Route.useSearch()
   const filters = {
     search: keyword || undefined,
     board: category,
