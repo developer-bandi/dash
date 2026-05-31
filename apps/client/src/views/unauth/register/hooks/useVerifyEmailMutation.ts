@@ -36,8 +36,11 @@ const useVerifyEmailMutation = () => {
             const { requestId, appCode } = error.data ?? {}
 
             if (error.data?.httpStatus === 400) {
+              if (appCode === 'ALREADY_VERIFIED') {
+                return next()
+              }
+
               if (
-                appCode === 'ALREADY_VERIFIED' ||
                 appCode === 'VERIFICATION_CODE_EXPIRED' ||
                 appCode === 'VERIFICATION_NOT_FOUND'
               ) {
