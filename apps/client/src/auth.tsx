@@ -290,12 +290,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   if (isLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-screen gap-2 flex-col">
-        <Spinner data-icon="inline-start" className="size-12" />
-        페이지 로딩중
-      </div>
-    )
+    return null
   }
 
   return (

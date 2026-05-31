@@ -7,13 +7,7 @@ import {
 } from '@/ui/DropdownMenu'
 import { useAuth } from '@/auth'
 import Button from '@/ui'
-import {
-  UserRound,
-  LogOutIcon,
-  UserIcon,
-  FileTextIcon,
-  MessageSquareIcon,
-} from 'lucide-react'
+import { UserRound, LogOutIcon, UserIcon } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
 
 const User = () => {
@@ -30,16 +24,6 @@ const User = () => {
         <DropdownMenuItem asChild>
           <Link to="/user/info">
             <UserIcon />내 정보
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link to="/user/post">
-            <FileTextIcon />내 게시글
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link to="/user/comment">
-            <MessageSquareIcon />내 댓글
           </Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
