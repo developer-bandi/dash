@@ -41,10 +41,10 @@ export const userRouter = router({
         const existingNickname = await ctx.prisma.user.findUnique({
           where: { nickname: input.nickname },
           select: { id: true },
-        });
+        })
 
         if (existingNickname && existingNickname.id !== ctx.user.id) {
-          throw Errors.conflict('이미 사용 중인 닉네임입니다.');
+          throw Errors.conflict('이미 사용 중인 닉네임입니다.')
         }
       }
 
