@@ -3,9 +3,9 @@ import {
   InputGroupInput,
   InputGroupAddon,
   InputGroupButton,
-} from '@/ui/InputGroup'
+} from '@/ui/InputGroup/InputGroup'
 import { EyeOffIcon, EyeIcon } from 'lucide-react'
-import { Field, FieldLabel, FieldError } from '@/ui/Field'
+import { Field, FieldLabel, FieldError } from '@/ui/Field/Field'
 import { useFieldContext } from '@/form'
 import useFieldInvalid from '@/hooks/useFieldInvalid'
 import { useState } from 'react'

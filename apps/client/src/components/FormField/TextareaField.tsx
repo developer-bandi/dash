@@ -1,7 +1,7 @@
 import { useFieldContext } from '../../form'
 import useFieldInvalid from '@/hooks/useFieldInvalid'
-import { Field, FieldLabel, FieldError } from '@/ui/Field'
-import { Textarea } from '@/ui/Textarea'
+import { Field, FieldLabel, FieldError } from '@/ui/Field/Field'
+import { Textarea } from '@/ui/Textarea/Textarea'
 
 type TextareaFieldProps = {
   label?: string

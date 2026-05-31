@@ -1,13 +1,13 @@
 import { useFieldContext } from '../../form'
 import useFieldInvalid from '@/hooks/useFieldInvalid'
-import { Field, FieldLabel, FieldError } from '@/ui/Field'
+import { Field, FieldLabel, FieldError } from '@/ui/Field/Field'
 import {
   Select,
   SelectTrigger,
   SelectValue,
   SelectContent,
   SelectItem,
-} from '@/ui/Select'
+} from '@/ui/Select/Select'
 
 type SelectFieldProps = {
   label?: string

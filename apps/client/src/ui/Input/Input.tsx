@@ -11,7 +11,8 @@ function Input({
   startButton,
   endButton,
   ...props
-}: React.ComponentProps<'input'> & VariantProps<typeof variants>) {
+}: Omit<React.ComponentProps<'input'>, 'size'> &
+  VariantProps<typeof variants>) {
   if (!startButton && !endButton) {
     return (
       <input

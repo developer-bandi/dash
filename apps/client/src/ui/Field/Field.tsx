@@ -2,8 +2,8 @@ import { useMemo } from 'react'
 import { type VariantProps } from 'class-variance-authority'
 
 import mergeClassnames from '@/utils/mergeClassnames'
-import { Label } from '@/ui/Label'
-import { Separator } from '@/ui/Separator'
+import { Label } from '@/ui/Label/Label'
+import { Separator } from '@/ui/Separator/Separator'
 import fieldVariants from './variants'
 
 function FieldSet({ className, ...props }: React.ComponentProps<'fieldset'>) {

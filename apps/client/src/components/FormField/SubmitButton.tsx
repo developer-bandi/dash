@@ -1,6 +1,6 @@
-import { Button } from '@/ui'
+import Button from '@/ui/Button/Button'
 import { useFormContext } from '@/form'
-import { Spinner } from '@/ui/Spinner'
+import { Spinner } from '@/ui/Spinner/Spinner'
 
 type SubmitButtonProps = {
   label: string

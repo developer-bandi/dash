@@ -1,4 +1,4 @@
-import Button from '@/ui'
+import Button from '@/ui/Button/Button'
 import mergeClassnames from '@/utils/mergeClassnames'
 import { Heart } from 'lucide-react'
 import useToggleLike from '../hooks/useToggleLike'

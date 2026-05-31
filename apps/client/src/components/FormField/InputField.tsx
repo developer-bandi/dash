@@ -1,7 +1,7 @@
 import { useFieldContext } from '../../form'
 import useFieldInvalid from '@/hooks/useFieldInvalid'
-import { Field, FieldLabel, FieldError } from '@/ui/Field'
-import { Input } from '@/ui/Input'
+import { Field, FieldLabel, FieldError } from '@/ui/Field/Field'
+import { Input } from '@/ui/Input/Input'
 import { type VariantProps } from 'class-variance-authority'
 import variants from '@/ui/Input/variants'
 

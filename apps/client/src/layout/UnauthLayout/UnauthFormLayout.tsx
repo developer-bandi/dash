@@ -1,5 +1,5 @@
-import { Title } from '@/ui'
-import { FieldGroup, FieldSet } from '@/ui/Field'
+import Title from '@/ui/Typography/Title'
+import { FieldGroup, FieldSet } from '@/ui/Field/Field'
 import { useFormContext } from '@/form'
 
 type UnauthFormLayoutProps = {

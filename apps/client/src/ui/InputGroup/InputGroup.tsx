@@ -2,9 +2,9 @@ import * as React from 'react'
 import { type VariantProps } from 'class-variance-authority'
 
 import mergeClassnames from '@/utils/mergeClassnames'
-import Button from '@/ui'
-import { Input } from '@/ui/Input'
-import { Textarea } from '@/ui/Textarea'
+import Button from '@/ui/Button/Button'
+import { Input } from '@/ui/Input/Input'
+import { Textarea } from '@/ui/Textarea/Textarea'
 import {
   inputGroupAddonVariants,
   inputGroupButtonVariants,

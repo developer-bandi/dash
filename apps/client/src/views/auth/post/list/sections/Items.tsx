@@ -2,7 +2,7 @@ import usePostListInfinite from '../hooks/usePostListInfinite'
 import useIntersectionObserver from '../hooks/useIntersectionObserver'
 import useGoToPost from '../hooks/useGoToPost'
 import PostCard from '@/components/PostCard/PostCard'
-import { Spinner } from '@/ui/Spinner'
+import { Spinner } from '@/ui/Spinner/Spinner'
 
 const Items = () => {
   const { data, isPending, isFetchingNextPage, hasNextPage, fetchNextPage } =

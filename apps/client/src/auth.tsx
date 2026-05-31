@@ -7,7 +7,6 @@ import React, {
 } from 'react'
 import { trpcBasicClient } from './utils/trpc'
 import { setAccessToken } from './utils/accessToken'
-import { Spinner } from './ui/Spinner'
 import { isTRPCClientError } from '@trpc/client'
 import { toast } from 'sonner'
 import router from './router'
@@ -199,6 +198,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setAccessToken(response.accessToken)
       setUser(response.user)
       setIsAuth(true)
+
+      return true
     } catch (error) {
       if (!isTRPCClientError(error)) {
         throw error
@@ -248,6 +249,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       toast.error(
         `오류가 발생했습니다. 문제가 지속되면 고객센터로 문의해 주세요.\n(문의 코드: ${requestId})`,
       )
+
+      return false
     }
   }
 

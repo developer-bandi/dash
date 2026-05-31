@@ -21,15 +21,16 @@ const useLoginForm = () => {
       saveEmail: hasLocalStorageItem(SAVED_EMAIL_KEY),
     },
     onSubmit: async ({ value }) => {
-      await login(value.email, value.password)
+      const isSuccess = await login(value.email, value.password)
+      if (isSuccess) {
+        if (value.saveEmail) {
+          setLocalStorageItem(SAVED_EMAIL_KEY, value.email)
+        } else {
+          removeLocalStorageItem(SAVED_EMAIL_KEY)
+        }
 
-      if (value.saveEmail) {
-        setLocalStorageItem(SAVED_EMAIL_KEY, value.email)
-      } else {
-        removeLocalStorageItem(SAVED_EMAIL_KEY)
+        void navigate({ to: '/' })
       }
-
-      void navigate({ to: '/' })
     },
   })
 }

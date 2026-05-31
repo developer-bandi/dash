@@ -1,4 +1,4 @@
-import { Separator } from '@/ui/Separator'
+import { Separator } from '@/ui/Separator/Separator'
 import { Link } from '@tanstack/react-router'
 
 const Footer = () => {

@@ -4,9 +4,9 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/ui/DropdownMenu'
+} from '@/ui/DropdownMenu/DropdownMenu'
 import { useAuth } from '@/auth'
-import Button from '@/ui'
+import Button from '@/ui/Button/Button'
 import { UserRound, LogOutIcon, UserIcon } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
 

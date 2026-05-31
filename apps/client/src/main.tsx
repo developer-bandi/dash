@@ -4,7 +4,7 @@ import './index.css'
 import { AuthProvider } from './auth'
 import { getQueryClient } from './utils/queryClient'
 import { QueryClientProvider } from '@tanstack/react-query'
-import { Toaster } from '@/ui/Sonner'
+import { Toaster } from '@/ui/Sonner/Sonner'
 import App from './App'
 
 const queryClient = getQueryClient()
