@@ -1,7 +1,8 @@
 import { Component, type ReactNode } from 'react'
+import ErrorBoundaryFallback from './ErrorBoundaryFallback'
 
 interface Props {
-  fallback: ReactNode
+  fallback?: ReactNode
   children: ReactNode
 }
 
@@ -18,7 +19,7 @@ class ErrorBoundary extends Component<Props, State> {
 
   render() {
     if (this.state.hasError) {
-      return this.props.fallback
+      return this.props.fallback ?? <ErrorBoundaryFallback />
     }
     return this.props.children
   }

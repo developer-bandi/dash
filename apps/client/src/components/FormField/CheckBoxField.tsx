@@ -1,7 +1,7 @@
 import { Checkbox } from '@/ui/checkbox'
 import { Field, FieldError, FieldLabel } from '@/ui/Field'
 import { useFieldContext } from '../../form'
-import { uuid } from '@tanstack/react-form'
+import useFieldInvalid from '@/hooks/useFieldInvalid'
 
 type CheckBoxFieldProps = {
   label?: string
@@ -9,24 +9,19 @@ type CheckBoxFieldProps = {
 
 const CheckBoxField = ({ label }: CheckBoxFieldProps) => {
   const field = useFieldContext<boolean>()
-
-  const id = uuid()
-  const isInvalid =
-    field.state.meta.isTouched &&
-    (field.state.meta.isBlurred || field.form.state.submissionAttempts > 0) &&
-    !field.state.meta.isValid
+  const isInvalid = useFieldInvalid()
 
   return (
     <Field orientation="horizontal">
       <Checkbox
-        id={id}
+        id={field.name}
         name={field.name}
         checked={field.state.value}
         onBlur={field.handleBlur}
         onClick={() => field.handleChange(!field.state.value)}
       />
       {label && (
-        <FieldLabel htmlFor={id} className="font-normal">
+        <FieldLabel htmlFor={field.name} className="font-normal">
           {label}
         </FieldLabel>
       )}

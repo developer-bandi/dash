@@ -1,6 +1,5 @@
-import { Suspense } from 'react'
 import ErrorBoundary from '@/components/ErrorBoundary/ErrorBoundary'
-import { Spinner } from '@/ui/Spinner'
+import Suspense from '@/components/Suspense/Suspense'
 import Content from './sections/Content'
 import Buttons from './sections/Buttons'
 import Comment from './sections/Comment'
@@ -18,13 +17,7 @@ const Page = () => {
           </p>
         }
       >
-        <Suspense
-          fallback={
-            <div className="flex justify-center py-12">
-              <Spinner className="size-8" />
-            </div>
-          }
-        >
+        <Suspense>
           <Content />
           <Buttons />
           <Comment />

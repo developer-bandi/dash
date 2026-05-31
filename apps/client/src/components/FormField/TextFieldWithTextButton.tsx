@@ -6,6 +6,7 @@ import {
 } from '@/ui/InputGroup'
 import { Field, FieldLabel, FieldError } from '@/ui/Field'
 import { useFieldContext } from '@/form'
+import useFieldInvalid from '@/hooks/useFieldInvalid'
 
 type TextFieldWithTextButtonProps = {
   label?: string
@@ -27,11 +28,7 @@ const TextFieldWithTextButton = ({
   disabledErrorField,
 }: TextFieldWithTextButtonProps) => {
   const field = useFieldContext<string>()
-
-  const isInvalid =
-    field.state.meta.isTouched &&
-    (field.state.meta.isBlurred || field.form.state.submissionAttempts > 0) &&
-    !field.state.meta.isValid
+  const isInvalid = useFieldInvalid()
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (!submitOnEnter || !onClickButton) return

@@ -7,6 +7,7 @@ import {
 import { type InputHTMLAttributes } from 'react'
 import { Field, FieldLabel, FieldError } from '@/ui/Field'
 import { useFieldContext } from '@/form'
+import useFieldInvalid from '@/hooks/useFieldInvalid'
 
 type InputFieldWithIconButtonProps = {
   label?: string
@@ -26,11 +27,7 @@ const InputFieldWithIconButton = ({
   icon,
 }: InputFieldWithIconButtonProps) => {
   const field = useFieldContext<string>()
-
-  const isInvalid =
-    field.state.meta.isTouched &&
-    (field.state.meta.isBlurred || field.form.state.submissionAttempts > 0) &&
-    !field.state.meta.isValid
+  const isInvalid = useFieldInvalid()
 
   return (
     <Field data-invalid={isInvalid}>

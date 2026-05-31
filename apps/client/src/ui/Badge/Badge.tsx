@@ -25,4 +25,3 @@ function Badge({
 }
 
 export default Badge
-export { badgeVariants }

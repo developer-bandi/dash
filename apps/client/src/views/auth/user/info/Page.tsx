@@ -1,7 +1,6 @@
-import { Suspense } from 'react'
 import ErrorBoundary from '@/components/ErrorBoundary/ErrorBoundary'
+import Suspense from '@/components/Suspense/Suspense'
 import Title from '@/ui/Typography/Title'
-import { Spinner } from '@/ui/Spinner'
 import ProfileInfo from './sections/ProfileInfo'
 
 const Page = () => {
@@ -13,13 +12,7 @@ const Page = () => {
         </p>
       }
     >
-      <Suspense
-        fallback={
-          <div className="flex items-center justify-center h-[calc(100vh-73px)]">
-            <Spinner className="size-8" />
-          </div>
-        }
-      >
+      <Suspense>
         <div className="max-w-3xl mx-auto py-8 flex flex-col gap-6">
           <Title level={2}>내 정보</Title>
           <ProfileInfo />

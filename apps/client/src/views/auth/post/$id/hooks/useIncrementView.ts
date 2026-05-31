@@ -6,7 +6,7 @@ const useIncrementView = () => {
   const { id: postId } = Route.useParams()
 
   useEffect(() => {
-    trpcBasicClient.community.incrementView.mutate({ postId })
+    void trpcBasicClient.community.incrementView.mutate({ postId })
   }, [postId])
 }
 
