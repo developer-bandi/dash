@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { router, protectedProcedure } from '../trpc/index.js'
 import { Errors } from '../utils/errors.js'
+import * as communityService from '../services/community.service.js'
 
 export const userRouter = router({
   // ── 프로필 조회 ──
@@ -62,4 +63,26 @@ export const userRouter = router({
 
       return user
     }),
+
+  myComments: protectedProcedure
+    .input(
+      z.object({
+        page: z.number().optional(),
+        pageSize: z.number().optional(),
+      }),
+    )
+    .query(({ ctx, input }) =>
+      communityService.listMyComments(ctx.prisma, ctx.user.id, input),
+    ),
+
+  myBookmarks: protectedProcedure
+    .input(
+      z.object({
+        page: z.number().optional(),
+        pageSize: z.number().optional(),
+      }),
+    )
+    .query(({ ctx, input }) =>
+      communityService.listMyBookmarks(ctx.prisma, ctx.user.id, input),
+    ),
 })

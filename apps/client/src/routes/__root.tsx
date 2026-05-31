@@ -1,6 +1,7 @@
 import Button from '@/ui'
 import {
   createRootRouteWithContext,
+  Link,
   Outlet,
   useRouter,
 } from '@tanstack/react-router'
@@ -29,7 +30,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
     </div>
   ),
   notFoundComponent: function NotFoundComponent() {
-    const { history, navigate } = useRouter()
+    const { history } = useRouter()
 
     return (
       <>
@@ -41,7 +42,9 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
             <Button variant="secondary" onClick={() => history.go(-1)}>
               이전페이지
             </Button>
-            <Button onClick={() => navigate({ to: '/' })}>홈으로</Button>
+            <Button asChild>
+              <Link to="/">홈으로</Link>
+            </Button>
           </div>
         </main>
       </>

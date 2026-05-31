@@ -187,3 +187,57 @@ export async function toggleBookmark(prisma: PrismaClient, userId: string, postI
   await prisma.postBookmark.create({ data: { postId, userId } });
   return { bookmarked: true };
 }
+
+export async function listMyComments(
+  prisma: PrismaClient,
+  userId: string,
+  opts: { page?: number; pageSize?: number },
+) {
+  const page = opts.page && opts.page > 0 ? opts.page : 1;
+  const pageSize = opts.pageSize && opts.pageSize > 0 ? opts.pageSize : 20;
+
+  const [items, total] = await Promise.all([
+    prisma.comment.findMany({
+      where: { userId },
+      orderBy: { createdAt: 'desc' },
+      skip: (page - 1) * pageSize,
+      take: pageSize,
+      include: {
+        post: { select: { id: true, title: true, board: true } },
+        _count: { select: { likes: true } },
+      },
+    }),
+    prisma.comment.count({ where: { userId } }),
+  ]);
+
+  return { items, total, page, pageSize };
+}
+
+export async function listMyBookmarks(
+  prisma: PrismaClient,
+  userId: string,
+  opts: { page?: number; pageSize?: number },
+) {
+  const page = opts.page && opts.page > 0 ? opts.page : 1;
+  const pageSize = opts.pageSize && opts.pageSize > 0 ? opts.pageSize : 20;
+
+  const [items, total] = await Promise.all([
+    prisma.postBookmark.findMany({
+      where: { userId },
+      orderBy: { createdAt: 'desc' },
+      skip: (page - 1) * pageSize,
+      take: pageSize,
+      include: {
+        post: {
+          include: {
+            author: { select: { id: true, email: true } },
+            _count: { select: { comments: true, likes: true, bookmarks: true } },
+          },
+        },
+      },
+    }),
+    prisma.postBookmark.count({ where: { userId } }),
+  ]);
+
+  return { items, total, page, pageSize };
+}
