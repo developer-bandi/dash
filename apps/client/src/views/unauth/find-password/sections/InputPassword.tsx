@@ -41,7 +41,7 @@ const InputPassword = () => {
             />
           )}
         />
-        <form.SubmitButton label="인증번호 요청하기" />
+        <form.SubmitButton label="비밀번호 변경" />
       </UnauthFormLayout>
     </form.AppForm>
   )
