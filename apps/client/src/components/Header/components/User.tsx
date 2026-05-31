@@ -4,7 +4,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/ui/dropdown-menu'
+} from '@/ui/DropdownMenu'
 import { useAuth } from '@/auth'
 import Button from '@/ui'
 import {

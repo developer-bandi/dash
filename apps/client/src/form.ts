@@ -8,6 +8,7 @@ import { createFormHookContexts } from '@tanstack/react-form'
 import InputFieldWithIconButton from '@/components/FormField/InputFieldWithIconButton'
 import InputFieldWithTextButton from '@/components/FormField/InputFieldWithTextButton'
 import TextFieldWithTextButton from '@/components/FormField/TextFieldWithTextButton'
+import TextareaField from '@/components/FormField/TextareaField'
 
 export const { fieldContext, formContext, useFieldContext, useFormContext } =
   createFormHookContexts()
@@ -23,6 +24,7 @@ export const { useAppForm } = createFormHook({
     InputFieldWithIconButton,
     InputFieldWithTextButton,
     TextFieldWithTextButton,
+    TextareaField,
   },
   formComponents: { SubmitButton },
 })

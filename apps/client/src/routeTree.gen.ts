@@ -15,9 +15,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as UnauthRegisterRouteImport } from './routes/_unauth.register'
 import { Route as UnauthLoginRouteImport } from './routes/_unauth.login'
 import { Route as UnauthFindPasswordRouteImport } from './routes/_unauth.find-password'
-import { Route as AuthenticatedUserPostRouteImport } from './routes/_authenticated.user.post'
 import { Route as AuthenticatedUserInfoRouteImport } from './routes/_authenticated.user.info'
-import { Route as AuthenticatedUserCommentRouteImport } from './routes/_authenticated.user.comment'
 import { Route as AuthenticatedPostListRouteImport } from './routes/_authenticated.post.list'
 import { Route as AuthenticatedPostCreateRouteImport } from './routes/_authenticated.post.create'
 import { Route as AuthenticatedPostIdRouteImport } from './routes/_authenticated.post.$id'
@@ -50,22 +48,11 @@ const UnauthFindPasswordRoute = UnauthFindPasswordRouteImport.update({
   path: '/find-password',
   getParentRoute: () => UnauthRoute,
 } as any)
-const AuthenticatedUserPostRoute = AuthenticatedUserPostRouteImport.update({
-  id: '/user/post',
-  path: '/user/post',
-  getParentRoute: () => AuthenticatedRoute,
-} as any)
 const AuthenticatedUserInfoRoute = AuthenticatedUserInfoRouteImport.update({
   id: '/user/info',
   path: '/user/info',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
-const AuthenticatedUserCommentRoute =
-  AuthenticatedUserCommentRouteImport.update({
-    id: '/user/comment',
-    path: '/user/comment',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
 const AuthenticatedPostListRoute = AuthenticatedPostListRouteImport.update({
   id: '/post/list',
   path: '/post/list',
@@ -90,9 +77,7 @@ export interface FileRoutesByFullPath {
   '/post/$id': typeof AuthenticatedPostIdRoute
   '/post/create': typeof AuthenticatedPostCreateRoute
   '/post/list': typeof AuthenticatedPostListRoute
-  '/user/comment': typeof AuthenticatedUserCommentRoute
   '/user/info': typeof AuthenticatedUserInfoRoute
-  '/user/post': typeof AuthenticatedUserPostRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -102,9 +87,7 @@ export interface FileRoutesByTo {
   '/post/$id': typeof AuthenticatedPostIdRoute
   '/post/create': typeof AuthenticatedPostCreateRoute
   '/post/list': typeof AuthenticatedPostListRoute
-  '/user/comment': typeof AuthenticatedUserCommentRoute
   '/user/info': typeof AuthenticatedUserInfoRoute
-  '/user/post': typeof AuthenticatedUserPostRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -117,9 +100,7 @@ export interface FileRoutesById {
   '/_authenticated/post/$id': typeof AuthenticatedPostIdRoute
   '/_authenticated/post/create': typeof AuthenticatedPostCreateRoute
   '/_authenticated/post/list': typeof AuthenticatedPostListRoute
-  '/_authenticated/user/comment': typeof AuthenticatedUserCommentRoute
   '/_authenticated/user/info': typeof AuthenticatedUserInfoRoute
-  '/_authenticated/user/post': typeof AuthenticatedUserPostRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -131,9 +112,7 @@ export interface FileRouteTypes {
     | '/post/$id'
     | '/post/create'
     | '/post/list'
-    | '/user/comment'
     | '/user/info'
-    | '/user/post'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -143,9 +122,7 @@ export interface FileRouteTypes {
     | '/post/$id'
     | '/post/create'
     | '/post/list'
-    | '/user/comment'
     | '/user/info'
-    | '/user/post'
   id:
     | '__root__'
     | '/'
@@ -157,9 +134,7 @@ export interface FileRouteTypes {
     | '/_authenticated/post/$id'
     | '/_authenticated/post/create'
     | '/_authenticated/post/list'
-    | '/_authenticated/user/comment'
     | '/_authenticated/user/info'
-    | '/_authenticated/user/post'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -212,25 +187,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UnauthFindPasswordRouteImport
       parentRoute: typeof UnauthRoute
     }
-    '/_authenticated/user/post': {
-      id: '/_authenticated/user/post'
-      path: '/user/post'
-      fullPath: '/user/post'
-      preLoaderRoute: typeof AuthenticatedUserPostRouteImport
-      parentRoute: typeof AuthenticatedRoute
-    }
     '/_authenticated/user/info': {
       id: '/_authenticated/user/info'
       path: '/user/info'
       fullPath: '/user/info'
       preLoaderRoute: typeof AuthenticatedUserInfoRouteImport
-      parentRoute: typeof AuthenticatedRoute
-    }
-    '/_authenticated/user/comment': {
-      id: '/_authenticated/user/comment'
-      path: '/user/comment'
-      fullPath: '/user/comment'
-      preLoaderRoute: typeof AuthenticatedUserCommentRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/post/list': {
@@ -261,18 +222,14 @@ interface AuthenticatedRouteChildren {
   AuthenticatedPostIdRoute: typeof AuthenticatedPostIdRoute
   AuthenticatedPostCreateRoute: typeof AuthenticatedPostCreateRoute
   AuthenticatedPostListRoute: typeof AuthenticatedPostListRoute
-  AuthenticatedUserCommentRoute: typeof AuthenticatedUserCommentRoute
   AuthenticatedUserInfoRoute: typeof AuthenticatedUserInfoRoute
-  AuthenticatedUserPostRoute: typeof AuthenticatedUserPostRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedPostIdRoute: AuthenticatedPostIdRoute,
   AuthenticatedPostCreateRoute: AuthenticatedPostCreateRoute,
   AuthenticatedPostListRoute: AuthenticatedPostListRoute,
-  AuthenticatedUserCommentRoute: AuthenticatedUserCommentRoute,
   AuthenticatedUserInfoRoute: AuthenticatedUserInfoRoute,
-  AuthenticatedUserPostRoute: AuthenticatedUserPostRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(

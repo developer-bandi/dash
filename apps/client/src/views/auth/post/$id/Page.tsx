@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
-import ErrorBoundary from '@/components/ErrorBoundary'
-import { Spinner } from '@/ui/spinner'
+import ErrorBoundary from '@/components/ErrorBoundary/ErrorBoundary'
+import { Spinner } from '@/ui/Spinner'
 import Content from './sections/Content'
 import Buttons from './sections/Buttons'
 import Comment from './sections/Comment'

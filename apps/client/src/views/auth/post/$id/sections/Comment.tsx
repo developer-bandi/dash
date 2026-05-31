@@ -1,5 +1,5 @@
 import Title from '@/ui/Typography/Title'
-import { FieldGroup, FieldSet } from '@/ui/field'
+import { FieldGroup, FieldSet } from '@/ui/Field'
 import { zodRequiredString } from '@/utils/zod'
 import useGetComments from '../hooks/useGetComments'
 import useCreateComment from '../hooks/useCreateComment'

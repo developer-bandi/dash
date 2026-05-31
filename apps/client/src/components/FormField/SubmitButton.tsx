@@ -1,6 +1,6 @@
 import { Button } from '@/ui'
 import { useFormContext } from '@/form'
-import { Spinner } from '@/ui/spinner'
+import { Spinner } from '@/ui/Spinner'
 
 type SubmitButtonProps = {
   label: string

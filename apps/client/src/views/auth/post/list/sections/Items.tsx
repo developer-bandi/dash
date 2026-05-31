@@ -1,9 +1,8 @@
 import usePostListInfinite from '../hooks/usePostListInfinite'
 import useIntersectionObserver from '../hooks/useIntersectionObserver'
 import useGoToPost from '../hooks/useGoToPost'
-import Badge from '@/ui/Badge/Badge'
-import Title from '@/ui/Typography/Title'
-import { Spinner } from '@/ui/spinner'
+import PostCard from '@/components/PostCard/PostCard'
+import { Spinner } from '@/ui/Spinner'
 
 const Items = () => {
   const { data, isPending, isFetchingNextPage, hasNextPage, fetchNextPage } =
@@ -36,19 +35,15 @@ const Items = () => {
     <div>
       <ul className="space-y-4">
         {posts.map((p) => (
-          <li
+          <PostCard
             key={p.id}
-            className="flex flex-col gap-2 border-b cursor-pointer py-4"
+            board={p.board}
+            title={p.title}
+            content={p.content}
+            views={p.views}
+            createdAt={p.createdAt}
             onClick={() => goTo(p.id)}
-          >
-            <Badge variant="secondary">{p.board}</Badge>
-            <Title level={4}>{p.title}</Title>
-            <p className="line-clamp-2 break-words w-full h-13">{p.content}</p>
-            <div className="text-sm text-muted-foreground">
-              조회수: {p.views} • 작성일:{' '}
-              {new Date(p.createdAt).toLocaleString()}
-            </div>
-          </li>
+          />
         ))}
       </ul>
       <div ref={sentinelRef} className="h-1" />

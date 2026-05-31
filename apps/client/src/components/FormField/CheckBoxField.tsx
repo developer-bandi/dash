@@ -1,5 +1,5 @@
 import { Checkbox } from '@/ui/checkbox'
-import { Field, FieldError, FieldLabel } from '@/ui/field'
+import { Field, FieldError, FieldLabel } from '@/ui/Field'
 import { useFieldContext } from '../../form'
 import { uuid } from '@tanstack/react-form'
 

@@ -1,12 +1,12 @@
 import { useFieldContext } from '../../form'
-import { Field, FieldLabel, FieldError } from '@/ui/field'
+import { Field, FieldLabel, FieldError } from '@/ui/Field'
 import {
   Select,
   SelectTrigger,
   SelectValue,
   SelectContent,
   SelectItem,
-} from '@/ui/select'
+} from '@/ui/Select'
 
 type SelectFieldProps = {
   label?: string

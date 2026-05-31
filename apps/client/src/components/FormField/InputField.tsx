@@ -1,14 +1,22 @@
 import { useFieldContext } from '../../form'
-import { Field, FieldLabel, FieldError } from '@/ui/field'
-import { Input } from '@/ui/input'
+import { Field, FieldLabel, FieldError } from '@/ui/Field'
+import { Input } from '@/ui/Input'
+import { type VariantProps } from 'class-variance-authority'
+import variants from '@/ui/Input/variants'
 
 type InputFieldProps = {
   label?: string
   placeholder?: string
   autoComplete?: string
+  size?: VariantProps<typeof variants>['size']
 }
 
-function InputField({ label, placeholder, autoComplete }: InputFieldProps) {
+function InputField({
+  label,
+  placeholder,
+  autoComplete,
+  size,
+}: InputFieldProps) {
   const field = useFieldContext<string>()
 
   const isInvalid =
@@ -28,6 +36,7 @@ function InputField({ label, placeholder, autoComplete }: InputFieldProps) {
         aria-invalid={isInvalid}
         placeholder={placeholder}
         autoComplete={autoComplete}
+        size={size}
       />
       {isInvalid && <FieldError errors={field.state.meta.errors} />}
     </Field>

@@ -1,5 +1,5 @@
 import useChangeKeyword from '../hooks/useChangeKeyword'
-import { FieldGroup, FieldSet } from '@/ui/field'
+import { FieldGroup, FieldSet } from '@/ui/Field'
 import { SearchIcon } from 'lucide-react'
 
 const Search = () => {

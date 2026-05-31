@@ -7,7 +7,7 @@ import React, {
 } from 'react'
 import { trpcBasicClient } from './utils/trpc'
 import { setAccessToken } from './utils/accessToken'
-import { Spinner } from './ui/spinner'
+import { Spinner } from './ui/Spinner'
 import { isTRPCClientError } from '@trpc/client'
 import { toast } from 'sonner'
 import router from './router'

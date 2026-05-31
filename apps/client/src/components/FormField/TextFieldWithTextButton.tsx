@@ -3,8 +3,8 @@ import {
   InputGroupTextarea,
   InputGroupAddon,
   InputGroupButton,
-} from '@/ui/input-group'
-import { Field, FieldLabel, FieldError } from '@/ui/field'
+} from '@/ui/InputGroup'
+import { Field, FieldLabel, FieldError } from '@/ui/Field'
 import { useFieldContext } from '@/form'
 
 type TextFieldWithTextButtonProps = {

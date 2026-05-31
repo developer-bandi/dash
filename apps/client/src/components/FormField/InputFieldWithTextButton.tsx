@@ -3,9 +3,9 @@ import {
   InputGroupInput,
   InputGroupAddon,
   InputGroupButton,
-} from '@/ui/input-group'
+} from '@/ui/InputGroup'
 import { type InputHTMLAttributes } from 'react'
-import { Field, FieldLabel, FieldError } from '@/ui/field'
+import { Field, FieldLabel, FieldError } from '@/ui/Field'
 import { useFieldContext } from '@/form'
 
 type InputFieldProps = {

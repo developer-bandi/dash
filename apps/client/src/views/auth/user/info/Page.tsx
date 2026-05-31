@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
-import ErrorBoundary from '@/components/ErrorBoundary'
+import ErrorBoundary from '@/components/ErrorBoundary/ErrorBoundary'
 import Title from '@/ui/Typography/Title'
-import { Spinner } from '@/ui/spinner'
+import { Spinner } from '@/ui/Spinner'
 import ProfileInfo from './sections/ProfileInfo'
 
 const Page = () => {
