@@ -42,7 +42,7 @@ const Page = () => {
             />
           )}
         />
-        <form.SubmitButton label="인증번호 요청하기" />
+        <form.SubmitButton label="인증번호 확인하기" />
       </UnauthFormLayout>
     </form.AppForm>
   )
