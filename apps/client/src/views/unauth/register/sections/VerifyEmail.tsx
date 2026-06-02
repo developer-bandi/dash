@@ -25,6 +25,7 @@ const Page = () => {
               label="이메일"
               placeholder="이메일을 입력하세요"
               autoComplete="email"
+              disabled
             />
           )}
         />

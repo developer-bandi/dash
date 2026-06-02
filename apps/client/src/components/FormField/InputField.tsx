@@ -10,6 +10,7 @@ type InputFieldProps = {
   placeholder?: string
   autoComplete?: string
   size?: VariantProps<typeof variants>['size']
+  disabled?: boolean
 }
 
 function InputField({
@@ -17,6 +18,7 @@ function InputField({
   placeholder,
   autoComplete,
   size,
+  disabled,
 }: InputFieldProps) {
   const field = useFieldContext<string>()
   const isInvalid = useFieldInvalid()
@@ -34,6 +36,7 @@ function InputField({
         placeholder={placeholder}
         autoComplete={autoComplete}
         size={size}
+        disabled={disabled}
       />
       {isInvalid && <FieldError errors={field.state.meta.errors} />}
     </Field>
