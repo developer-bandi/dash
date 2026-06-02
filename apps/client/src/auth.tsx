@@ -21,8 +21,12 @@ interface AuthState {
   isAuth: boolean
   user: User | null
   login: (email: string, password: string) => Promise<boolean>
-  register: (email: string, nickname: string, password: string) => Promise<void>
-  resetPassword: (email: string, password: string) => Promise<void>
+  register: (
+    email: string,
+    nickname: string,
+    password: string,
+  ) => Promise<boolean>
+  resetPassword: (email: string, password: string) => Promise<boolean>
   logout: () => Promise<void>
   refreshAccessToken: () => Promise<string | null>
 }
@@ -91,7 +95,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       if (!error.data) {
         toast.error('네트워크 연결을 확인해 주세요.')
-        return
+        return false
       }
 
       const data = error.data as {
@@ -104,7 +108,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (data.httpStatus === 401) {
         if (appCode === 'INVALID_CREDENTIALS') {
           toast.error('이메일 또는 비밀번호가 일치하지 않습니다.')
-          return
+          return false
         }
       }
 
@@ -118,7 +122,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         toast.error(
           `서버 에러가 발생하였습니다. 잠시 후 다시 시도해 주세요.\n(문의 코드: ${requestId})`,
         )
-        return
+        return false
       }
 
       toast.error(
@@ -144,6 +148,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setAccessToken(response.accessToken)
       setUser(response.user)
       setIsAuth(true)
+
+      return true
     } catch (error) {
       if (!isTRPCClientError(error)) {
         throw error
@@ -151,7 +157,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       if (!error.data) {
         toast.error('네트워크 연결을 확인해 주세요.')
-        return
+        return false
       }
 
       const data = error.data as {
@@ -164,13 +170,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (data.httpStatus === 400) {
         if (appCode === 'VERIFICATION_NOT_FOUND') {
           toast.error('이메일 인증이 완료되지 않았습니다.')
-          return
+          return false
         }
       }
 
       if (data.httpStatus === 409) {
         toast.error(error.message)
-        return
+        return false
       }
 
       if (
@@ -183,12 +189,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         toast.error(
           `서버 에러가 발생하였습니다. 잠시 후 다시 시도해 주세요.\n(문의 코드: ${requestId})`,
         )
-        return
+        return false
       }
 
       toast.error(
         `오류가 발생했습니다. 문제가 지속되면 고객센터로 문의해 주세요.\n(문의 코드: ${requestId})`,
       )
+
+      return false
     }
   }
 
@@ -211,7 +219,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       if (!error.data) {
         toast.error('네트워크 연결을 확인해 주세요.')
-        return
+        return false
       }
 
       const data = error.data as {
@@ -226,14 +234,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           toast.error(
             '이메일 인증이 완료되지 않았습니다. 인증을 다시 진행해 주세요.',
           )
-          return
+          return false
         }
       }
 
       if (data.httpStatus === 404) {
         if (appCode === 'USER_NOT_FOUND') {
           toast.error('가입된 이메일이 아닙니다.')
-          return
+          return false
         }
       }
 
@@ -247,7 +255,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         toast.error(
           `서버 에러가 발생하였습니다. 잠시 후 다시 시도해 주세요.\n(문의 코드: ${requestId})`,
         )
-        return
+        return false
       }
 
       toast.error(

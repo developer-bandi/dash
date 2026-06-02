@@ -14,8 +14,11 @@ const useInputPassword = () => {
       passwordConfirmation: '',
     },
     onSubmit: async ({ value }) => {
-      await resetPassword(email, value.password)
-      await navigate({ to: '/' })
+      const isSuccess = await resetPassword(email, value.password)
+
+      if (isSuccess) {
+        void navigate({ to: '/' })
+      }
     },
   })
 }
