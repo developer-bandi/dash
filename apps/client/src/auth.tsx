@@ -20,7 +20,7 @@ interface User {
 interface AuthState {
   isAuth: boolean
   user: User | null
-  login: (email: string, password: string) => Promise<void>
+  login: (email: string, password: string) => Promise<boolean>
   register: (email: string, nickname: string, password: string) => Promise<void>
   resetPassword: (email: string, password: string) => Promise<void>
   logout: () => Promise<void>
@@ -82,6 +82,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setAccessToken(response.accessToken)
       setUser(response.user)
       setIsAuth(true)
+
+      return true
     } catch (error) {
       if (!isTRPCClientError(error)) {
         throw error
@@ -122,6 +124,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       toast.error(
         `오류가 발생했습니다. 문제가 지속되면 고객센터로 문의해 주세요.\n(문의 코드: ${requestId})`,
       )
+
+      return false
     }
   }
 
