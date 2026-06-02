@@ -311,24 +311,7 @@ export const authRouter = router({
         })
         .catch(() => {})
 
-      // 5. 자동 로그인 토큰 발급
-      const accessToken = generateAccessToken(user.id)
-      const refreshToken = generateRefreshToken(user.id)
-
-      ctx.res.cookie('refreshToken', refreshToken, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'lax',
-        maxAge: 7 * 24 * 60 * 60 * 1000,
-      })
-
       return {
-        accessToken,
-        user: {
-          id: user.id,
-          email: user.email,
-          nickname: user.nickname,
-        },
         message: '비밀번호가 성공적으로 변경되었습니다.',
       }
     }),

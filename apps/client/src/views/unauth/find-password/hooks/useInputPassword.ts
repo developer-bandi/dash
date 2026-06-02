@@ -17,7 +17,7 @@ const useInputPassword = () => {
       const isSuccess = await resetPassword(email, value.password)
 
       if (isSuccess) {
-        void navigate({ to: '/' })
+        void navigate({ to: '/login' })
       }
     },
   })

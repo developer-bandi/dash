@@ -207,9 +207,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         password,
       })
 
-      setAccessToken(response.accessToken)
-      setUser(response.user)
-      setIsAuth(true)
+      toast.success(`${response.message} 새 비밀번호로 로그인해 주세요.`)
 
       return true
     } catch (error) {
