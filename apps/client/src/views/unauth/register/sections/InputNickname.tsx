@@ -27,7 +27,7 @@ const InputNickname = () => {
           children={(field) => (
             <field.InputField
               label="닉네임"
-              placeholder="10자 미만, 한글·영문·숫자·_"
+              placeholder="최대 9자, 한글·영문·숫자·_"
               autoComplete="nickname"
             />
           )}
