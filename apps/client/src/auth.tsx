@@ -1,10 +1,4 @@
-import React, {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-  useRef,
-} from 'react'
+import React, { createContext, useContext, useState, useEffect } from 'react'
 import { trpcBasicClient } from './utils/trpc'
 import { setAccessToken } from './utils/accessToken'
 import { refreshAccessToken } from './utils/refreshAccessToken'
@@ -34,17 +28,14 @@ interface AuthState {
 
 const AuthContext = createContext<AuthState | undefined>(undefined)
 
+const REFRESH_INTERVAL_MS = 5 * 60 * 1000
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
   const [isLoading, setIsLoading] = useState(true)
-  const initialized = useRef(false)
 
-  // Restore auth state on app load
-  useEffect(() => {
-    if (initialized.current) return
-    initialized.current = true
-
-    const initAuth = async () => {
+  useEffect(function initAuthEffect() {
+    async function initAuth() {
       // 메모리 저장 방식이므로 새로고침 시 항상 리프레시 토큰으로 세션 복구 시도
       const token = await refreshAccessToken()
 
@@ -63,6 +54,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     void initAuth()
   }, [])
+
+  useEffect(
+    function refreshAccessTokenEffect() {
+      if (!user) {
+        return
+      }
+
+      const intervalId = setInterval(() => {
+        void refreshAccessToken()
+      }, REFRESH_INTERVAL_MS)
+
+      return () => clearInterval(intervalId)
+    },
+    [user],
+  )
 
   const login = async (email: string, password: string) => {
     try {
