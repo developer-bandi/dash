@@ -12,24 +12,26 @@ const UnauthFormLayout = ({ title, children }: UnauthFormLayoutProps) => {
 
   return (
     <form.Subscribe selector={(state) => state.isSubmitting}>
-      <FieldSet
-        className="w-[400px] mx-auto mt-[150px] flex flex-col gap-10"
-        disabled={form.state.isSubmitting}
-      >
-        <Title level={1} position="center">
-          {title}
-        </Title>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault()
-            e.stopPropagation()
-            void form.handleSubmit()
-          }}
-          className="flex flex-col gap-3"
+      {(isSubmitting) => (
+        <FieldSet
+          className="w-[400px] mx-auto mt-[150px] flex flex-col gap-10"
+          disabled={isSubmitting}
         >
-          <FieldGroup>{children}</FieldGroup>
-        </form>
-      </FieldSet>
+          <Title level={1} position="center">
+            {title}
+          </Title>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault()
+              e.stopPropagation()
+              void form.handleSubmit()
+            }}
+            className="flex flex-col gap-3"
+          >
+            <FieldGroup>{children}</FieldGroup>
+          </form>
+        </FieldSet>
+      )}
     </form.Subscribe>
   )
 }
