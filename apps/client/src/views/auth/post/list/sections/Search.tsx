@@ -20,7 +20,8 @@ const Search = () => {
             children={(field) => (
               <field.InputFieldWithIconButton
                 placeholder="제목 / 내용 키워드를 입력하세요"
-                icon={<SearchIcon />}
+                buttonAriaLabel="검색"
+                icon={<SearchIcon aria-hidden />}
                 onClickButton={() => void form.handleSubmit()}
               />
             )}

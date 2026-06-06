@@ -15,6 +15,7 @@ type InputFieldWithIconButtonProps = {
   placeholder?: string
   autoComplete?: string
   onClickButton?: React.MouseEventHandler<HTMLButtonElement>
+  buttonAriaLabel?: string
   icon?: React.ReactNode
 }
 
@@ -24,6 +25,7 @@ const InputFieldWithIconButton = ({
   placeholder,
   autoComplete,
   onClickButton,
+  buttonAriaLabel,
   icon,
 }: InputFieldWithIconButtonProps) => {
   const field = useFieldContext<string>()
@@ -48,6 +50,7 @@ const InputFieldWithIconButton = ({
           <InputGroupButton
             type="button"
             variant="ghost"
+            aria-label={buttonAriaLabel}
             onClick={onClickButton}
           >
             {icon}
