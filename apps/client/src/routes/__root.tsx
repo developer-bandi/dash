@@ -1,11 +1,19 @@
+import { lazy, Suspense } from 'react'
 import Button from '@/ui/Button/Button'
 import {
   createRootRouteWithContext,
   Link,
   Outlet,
 } from '@tanstack/react-router'
-import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
 import Header from '@/components/Header/Header'
+
+const RouterDevtools = import.meta.env.DEV
+  ? lazy(() =>
+      import('@tanstack/react-router-devtools').then((module) => ({
+        default: module.TanStackRouterDevtools,
+      })),
+    )
+  : null
 
 interface AuthState {
   isAuth: boolean
@@ -23,7 +31,11 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
     <div>
       <Header />
       <Outlet />
-      <TanStackRouterDevtools />
+      {RouterDevtools && (
+        <Suspense fallback={null}>
+          <RouterDevtools />
+        </Suspense>
+      )}
     </div>
   ),
   notFoundComponent: function NotFoundComponent() {
