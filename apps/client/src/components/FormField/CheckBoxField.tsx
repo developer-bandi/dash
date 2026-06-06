@@ -12,13 +12,17 @@ const CheckBoxField = ({ label }: CheckBoxFieldProps) => {
   const isInvalid = useFieldInvalid()
 
   return (
-    <Field orientation="horizontal">
+    <Field orientation="horizontal" data-invalid={isInvalid}>
       <Checkbox
         id={field.name}
         name={field.name}
         checked={field.state.value}
         onBlur={field.handleBlur}
-        onClick={() => field.handleChange(!field.state.value)}
+        onCheckedChange={(checked) => {
+          if (checked === 'indeterminate') return
+          field.handleChange(checked)
+        }}
+        aria-invalid={isInvalid}
       />
       {label && (
         <FieldLabel htmlFor={field.name} className="font-normal">
