@@ -14,7 +14,7 @@ const Page = () => {
           onSubmit={(e) => {
             e.preventDefault()
             e.stopPropagation()
-            form.handleSubmit().catch(console.error)
+            void form.handleSubmit()
           }}
           className="min-h-screen flex flex-col max-w-[720px] w-full mx-auto"
         >
