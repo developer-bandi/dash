@@ -4,6 +4,7 @@ import router from './router'
 
 const App = () => {
   const auth = useAuth()
+
   return <RouterProvider router={router} context={{ auth }} />
 }
 

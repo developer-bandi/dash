@@ -1,13 +1,14 @@
-import { createContext, useContext, useEffect, type ReactNode } from 'react'
-import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query'
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from 'react'
 import { trpcBasicClient } from './utils/trpc'
 import { setAccessToken } from './utils/accessToken'
 import { refreshAccessToken } from './utils/refreshAccessToken'
-import {
-  AUTH_SESSION_QUERY_KEY,
-  fetchAuthSession,
-  type AuthUser,
-} from './utils/authSession'
+import { type AuthUser } from './utils/authSession'
 import { isTRPCClientError } from '@trpc/client'
 import { toast } from 'sonner'
 import router from './router'
@@ -31,17 +32,29 @@ const AuthContext = createContext<AuthState | undefined>(undefined)
 const REFRESH_INTERVAL_MS = 5 * 60 * 1000
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const queryClient = useQueryClient()
-  const { data: session } = useSuspenseQuery({
-    queryKey: AUTH_SESSION_QUERY_KEY,
-    queryFn: fetchAuthSession,
-    staleTime: Infinity,
-  })
-  const user = session.user
+  const [user, setUser] = useState<AuthUser | null>(null)
+  const [isLoading, setIsLoading] = useState(true)
 
-  const updateUser = (nextUser: AuthUser | null) => {
-    queryClient.setQueryData(AUTH_SESSION_QUERY_KEY, { user: nextUser })
-  }
+  useEffect(function initAuthEffect() {
+    async function initAuth() {
+      const token = await refreshAccessToken()
+
+      if (token) {
+        try {
+          const userData = await trpcBasicClient.auth.me.query()
+          setUser(userData)
+        } catch {
+          setUser(null)
+        }
+      } else {
+        setUser(null)
+      }
+
+      setIsLoading(false)
+    }
+
+    void initAuth()
+  }, [])
 
   useEffect(
     function refreshAccessTokenEffect() {
@@ -66,7 +79,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       })
 
       setAccessToken(response.accessToken)
-      updateUser(response.user)
+      setUser(response.user)
 
       return true
     } catch (error) {
@@ -127,7 +140,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       })
 
       setAccessToken(response.accessToken)
-      updateUser(response.user)
+      setUser(response.user)
 
       return true
     } catch (error) {
@@ -244,12 +257,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }
 
+  const syncRouterAuth = (nextUser: AuthUser | null) => {
+    router.update({
+      context: {
+        auth: {
+          isAuth: nextUser !== null,
+          user: nextUser,
+          login,
+          register,
+          resetPassword,
+          logout,
+          refreshAccessToken,
+        } satisfies AuthState,
+      },
+    })
+  }
+
   const logout = async () => {
     try {
       await trpcBasicClient.auth.logout.mutate()
       setAccessToken(null)
-      updateUser(null)
-      void router.navigate({ to: '/login' })
+      setUser(null)
+      syncRouterAuth(null)
+      await router.navigate({ to: '/login' })
     } catch (error) {
       if (!isTRPCClientError(error)) {
         throw error
@@ -279,6 +309,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       throw error
     }
+  }
+
+  if (isLoading) {
+    return null
   }
 
   return (
