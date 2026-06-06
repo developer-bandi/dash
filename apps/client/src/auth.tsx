@@ -7,6 +7,7 @@ import React, {
 } from 'react'
 import { trpcBasicClient } from './utils/trpc'
 import { setAccessToken } from './utils/accessToken'
+import { refreshAccessToken } from './utils/refreshAccessToken'
 import { isTRPCClientError } from '@trpc/client'
 import { toast } from 'sonner'
 import router from './router'
@@ -35,20 +36,8 @@ const AuthContext = createContext<AuthState | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
-  const [isAuth, setIsAuth] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const initialized = useRef(false)
-
-  const refreshAccessToken = async () => {
-    try {
-      const response = await trpcBasicClient.auth.refresh.mutate()
-      setAccessToken(response.accessToken)
-      return response.accessToken
-    } catch (error) {
-      setAccessToken(null)
-      return null
-    }
-  }
 
   // Restore auth state on app load
   useEffect(() => {
@@ -63,12 +52,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         try {
           const userData = await trpcBasicClient.auth.me.query()
           setUser(userData)
-          setIsAuth(true)
         } catch {
-          setIsAuth(false)
+          setUser(null)
         }
       } else {
-        setIsAuth(false)
+        setUser(null)
       }
       setIsLoading(false)
     }
@@ -85,7 +73,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       setAccessToken(response.accessToken)
       setUser(response.user)
-      setIsAuth(true)
 
       return true
     } catch (error) {
@@ -147,7 +134,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       setAccessToken(response.accessToken)
       setUser(response.user)
-      setIsAuth(true)
 
       return true
     } catch (error) {
@@ -269,7 +255,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       await trpcBasicClient.auth.logout.mutate()
       setAccessToken(null)
       setUser(null)
-      setIsAuth(false)
       void router.navigate({ to: '/login' })
     } catch (error) {
       if (!isTRPCClientError(error)) {
@@ -309,7 +294,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   return (
     <AuthContext.Provider
       value={{
-        isAuth,
+        isAuth: user !== null,
         user,
         login,
         register,
