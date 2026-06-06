@@ -45,9 +45,14 @@ const InputFieldWithPasswordToggle = ({
           <InputGroupButton
             type="button"
             variant="ghost"
+            aria-label={showPassword ? '비밀번호 숨기기' : '비밀번호 표시'}
             onClick={() => setShowPassword(!showPassword)}
           >
-            {showPassword ? <EyeOffIcon /> : <EyeIcon />}
+            {showPassword ? (
+              <EyeOffIcon aria-hidden />
+            ) : (
+              <EyeIcon aria-hidden />
+            )}
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
