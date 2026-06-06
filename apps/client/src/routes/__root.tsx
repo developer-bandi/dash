@@ -6,6 +6,7 @@ import {
   Outlet,
 } from '@tanstack/react-router'
 import Header from '@/components/Header/Header'
+import type { AuthState } from '@/auth'
 
 const RouterDevtools = import.meta.env.DEV
   ? lazy(() =>
@@ -14,13 +15,6 @@ const RouterDevtools = import.meta.env.DEV
       })),
     )
   : null
-
-interface AuthState {
-  isAuth: boolean
-  user: { id: string; nickname: string; email: string } | null
-  login: (username: string, password: string) => Promise<void>
-  logout: () => void
-}
 
 interface MyRouterContext {
   auth: AuthState

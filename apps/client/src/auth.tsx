@@ -27,6 +27,8 @@ interface AuthState {
   refreshAccessToken: () => Promise<string | null>
 }
 
+export type { AuthState }
+
 const AuthContext = createContext<AuthState | undefined>(undefined)
 
 const REFRESH_INTERVAL_MS = 5 * 60 * 1000
