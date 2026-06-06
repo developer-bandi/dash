@@ -3,10 +3,12 @@ import Main from './sections/Main'
 
 const Page = () => {
   return (
-    <section className="flex flex-col gap-5">
-      <Main />
-      <Footer />
-    </section>
+    <main>
+      <section className="flex flex-col gap-5">
+        <Main />
+        <Footer />
+      </section>
+    </main>
   )
 }
 

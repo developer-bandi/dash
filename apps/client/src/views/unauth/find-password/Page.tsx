@@ -6,17 +6,19 @@ import FunnelStep from '@/components/Funnel/FunnelStep'
 
 const Page = () => {
   return (
-    <Funnel>
-      <FunnelStep name="EMAIL_INPUT">
-        <InputEmail />
-      </FunnelStep>
-      <FunnelStep name="EMAIL_VERIFICATION">
-        <VerifyEmail />
-      </FunnelStep>
-      <FunnelStep name="PASSWORD_INPUT">
-        <InputPassword />
-      </FunnelStep>
-    </Funnel>
+    <main>
+      <Funnel>
+        <FunnelStep name="EMAIL_INPUT">
+          <InputEmail />
+        </FunnelStep>
+        <FunnelStep name="EMAIL_VERIFICATION">
+          <VerifyEmail />
+        </FunnelStep>
+        <FunnelStep name="PASSWORD_INPUT">
+          <InputPassword />
+        </FunnelStep>
+      </Funnel>
+    </main>
   )
 }
 
