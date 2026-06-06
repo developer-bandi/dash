@@ -7,7 +7,7 @@ const InputPassword = () => {
 
   return (
     <form.AppForm>
-      <UnauthFormLayout title={<>변경할 비밀번호를 입력해주세요</>}>
+      <UnauthFormLayout title={<>변경할 비밀번호를 입력해 주세요</>}>
         <form.AppField
           name="password"
           validators={{

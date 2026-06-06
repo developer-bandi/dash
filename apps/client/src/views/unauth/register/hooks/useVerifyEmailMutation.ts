@@ -51,7 +51,7 @@ const useVerifyEmailMutation = () => {
 
               if (appCode === 'VERIFICATION_CODE_MISMATCH') {
                 return toast.error(
-                  '인증 번호가 일치하지 않습니다. 다시 확인해 주세요.',
+                  '인증번호가 일치하지 않습니다. 다시 확인해 주세요.',
                 )
               }
             }

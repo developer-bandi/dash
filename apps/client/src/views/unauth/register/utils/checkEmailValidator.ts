@@ -17,7 +17,7 @@ export const checkEmailValidator = z
       if (result.isDuplicate) {
         ctx.addIssue({
           code: 'custom',
-          message: '이미 사용 중인 이메일 입니다.',
+          message: '이미 사용 중인 이메일입니다.',
         })
       }
     } catch (error) {
