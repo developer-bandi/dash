@@ -7,6 +7,7 @@ const useInputPassword = () => {
   const { resetPassword } = useAuth()
   const navigate = useNavigate()
   const email = useFindPasswordStore((state) => state.email)
+  const reset = useFindPasswordStore((state) => state.reset)
 
   return useAppForm({
     defaultValues: {
@@ -17,6 +18,7 @@ const useInputPassword = () => {
       const isSuccess = await resetPassword(email, value.password)
 
       if (isSuccess) {
+        reset()
         void navigate({ to: '/login' })
       }
     },

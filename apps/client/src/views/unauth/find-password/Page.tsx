@@ -1,10 +1,18 @@
+import { useEffect } from 'react'
 import InputEmail from './sections/InputEmail'
 import VerifyEmail from './sections/VerifyEmail'
 import InputPassword from './sections/InputPassword'
+import useFindPasswordStore from './hooks/useFindPasswordStore'
 import Funnel from '@/components/Funnel/Funnel'
 import FunnelStep from '@/components/Funnel/FunnelStep'
 
 const Page = () => {
+  const reset = useFindPasswordStore((state) => state.reset)
+
+  useEffect(() => {
+    return () => reset()
+  }, [reset])
+
   return (
     <main>
       <Funnel>

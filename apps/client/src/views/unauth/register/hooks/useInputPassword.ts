@@ -8,6 +8,7 @@ const useInputPassword = () => {
   const navigate = useNavigate()
   const email = useRegisterStore((state) => state.email)
   const nickname = useRegisterStore((state) => state.nickname)
+  const reset = useRegisterStore((state) => state.reset)
 
   return useAppForm({
     defaultValues: {
@@ -18,6 +19,7 @@ const useInputPassword = () => {
       const isSuccess = await register(email, nickname, value.password)
 
       if (isSuccess) {
+        reset()
         void navigate({ to: '/' })
       }
     },
