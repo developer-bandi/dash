@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { useAppForm } from '@/form'
 import { trpcQueryClient } from '@/utils/trpc'
 import { useMutation } from '@tanstack/react-query'
@@ -7,7 +6,7 @@ import useFindPasswordStore from './useFindPasswordStore'
 import useFunnel from '@/hooks/useFunnel'
 
 const useVerifyEmailMutation = () => {
-  const confirmEmailVerificationMutaion = useMutation(
+  const confirmEmailVerificationMutation = useMutation(
     trpcQueryClient.auth.confirmEmailVerification.mutationOptions(),
   )
   const email = useFindPasswordStore((state) => state.email)
@@ -15,11 +14,11 @@ const useVerifyEmailMutation = () => {
 
   const form = useAppForm({
     defaultValues: {
-      email: '',
+      email,
       code: '',
     },
     onSubmit: ({ value }) => {
-      return confirmEmailVerificationMutaion.mutateAsync(
+      return confirmEmailVerificationMutation.mutateAsync(
         {
           email: value.email,
           code: value.code,
@@ -76,12 +75,6 @@ const useVerifyEmailMutation = () => {
       )
     },
   })
-
-  useEffect(() => {
-    if (email) {
-      form.setFieldValue('email', email)
-    }
-  }, [form, email])
 
   return form
 }
