@@ -6,6 +6,9 @@
   "main": "index.js",
   "scripts": {
     "dev": "pnpm --filter client dev && pnpm --filter server dev",
+    "db:generate": "pnpm --filter server run db:generate",
+    "db:migrate": "pnpm --filter server run db:migrate",
+    "db:migrate:reset": "pnpm --filter server exec prisma migrate reset",
     "test": "echo \"Error: no test specified\" && exit 1",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
