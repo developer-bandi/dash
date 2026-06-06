@@ -1,5 +1,5 @@
 import { useAuth } from '@/auth'
-import { useNavigate } from '@tanstack/react-router'
+import { useNavigate, useSearch } from '@tanstack/react-router'
 import { useAppForm } from '@/form'
 import {
   getLocalStorageItem,
@@ -13,6 +13,7 @@ const SAVED_EMAIL_KEY = 'savedEmail'
 const useLoginForm = () => {
   const { login } = useAuth()
   const navigate = useNavigate()
+  const { redirect } = useSearch({ from: '/_unauth/login' })
 
   return useAppForm({
     defaultValues: {
@@ -30,7 +31,7 @@ const useLoginForm = () => {
           removeLocalStorageItem(SAVED_EMAIL_KEY)
         }
 
-        void navigate({ to: '/' })
+        void navigate({ href: redirect ?? '/' })
       }
     },
   })
