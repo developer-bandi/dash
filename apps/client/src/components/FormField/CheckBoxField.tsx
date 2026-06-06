@@ -1,6 +1,6 @@
 import { Checkbox } from '@/ui/Checkbox/Checkbox'
 import { Field, FieldError, FieldLabel } from '@/ui/Field/Field'
-import { useFieldContext } from '../../form'
+import { useFieldContext } from '@/form'
 import useFieldInvalid from '@/hooks/useFieldInvalid'
 
 type CheckBoxFieldProps = {

@@ -1,4 +1,4 @@
-import { useFieldContext } from '../../form'
+import { useFieldContext } from '@/form'
 import useFieldInvalid from '@/hooks/useFieldInvalid'
 import { Field, FieldLabel, FieldError } from '@/ui/Field/Field'
 import { Input } from '@/ui/Input/Input'
