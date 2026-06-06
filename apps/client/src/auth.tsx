@@ -1,20 +1,20 @@
-import React, { createContext, useContext, useState, useEffect } from 'react'
+import { createContext, useContext, useEffect, type ReactNode } from 'react'
+import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query'
 import { trpcBasicClient } from './utils/trpc'
 import { setAccessToken } from './utils/accessToken'
 import { refreshAccessToken } from './utils/refreshAccessToken'
+import {
+  AUTH_SESSION_QUERY_KEY,
+  fetchAuthSession,
+  type AuthUser,
+} from './utils/authSession'
 import { isTRPCClientError } from '@trpc/client'
 import { toast } from 'sonner'
 import router from './router'
 
-interface User {
-  id: string
-  nickname: string
-  email: string
-}
-
 interface AuthState {
   isAuth: boolean
-  user: User | null
+  user: AuthUser | null
   login: (email: string, password: string) => Promise<boolean>
   register: (
     email: string,
@@ -30,30 +30,18 @@ const AuthContext = createContext<AuthState | undefined>(undefined)
 
 const REFRESH_INTERVAL_MS = 5 * 60 * 1000
 
-export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(null)
-  const [isLoading, setIsLoading] = useState(true)
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const queryClient = useQueryClient()
+  const { data: session } = useSuspenseQuery({
+    queryKey: AUTH_SESSION_QUERY_KEY,
+    queryFn: fetchAuthSession,
+    staleTime: Infinity,
+  })
+  const user = session.user
 
-  useEffect(function initAuthEffect() {
-    async function initAuth() {
-      // 메모리 저장 방식이므로 새로고침 시 항상 리프레시 토큰으로 세션 복구 시도
-      const token = await refreshAccessToken()
-
-      if (token) {
-        try {
-          const userData = await trpcBasicClient.auth.me.query()
-          setUser(userData)
-        } catch {
-          setUser(null)
-        }
-      } else {
-        setUser(null)
-      }
-      setIsLoading(false)
-    }
-
-    void initAuth()
-  }, [])
+  const updateUser = (nextUser: AuthUser | null) => {
+    queryClient.setQueryData(AUTH_SESSION_QUERY_KEY, { user: nextUser })
+  }
 
   useEffect(
     function refreshAccessTokenEffect() {
@@ -78,7 +66,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       })
 
       setAccessToken(response.accessToken)
-      setUser(response.user)
+      updateUser(response.user)
 
       return true
     } catch (error) {
@@ -139,7 +127,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       })
 
       setAccessToken(response.accessToken)
-      setUser(response.user)
+      updateUser(response.user)
 
       return true
     } catch (error) {
@@ -260,7 +248,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       await trpcBasicClient.auth.logout.mutate()
       setAccessToken(null)
-      setUser(null)
+      updateUser(null)
       void router.navigate({ to: '/login' })
     } catch (error) {
       if (!isTRPCClientError(error)) {
@@ -293,10 +281,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }
 
-  if (isLoading) {
-    return null
-  }
-
   return (
     <AuthContext.Provider
       value={{
@@ -314,6 +298,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   )
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const context = useContext(AuthContext)
   if (context === undefined) {
