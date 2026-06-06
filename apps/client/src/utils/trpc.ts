@@ -9,7 +9,7 @@ const queryClient = getQueryClient()
 export const trpcBasicClient = createTRPCClient<AppRouter>({
   links: [
     httpBatchLink({
-      url: 'http://localhost:4000/trpc',
+      url: import.meta.env.VITE_API_URL,
       fetch: (url, options) => {
         return fetch(url, { ...options, credentials: 'include' })
       },
